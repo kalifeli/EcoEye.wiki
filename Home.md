@@ -1,5 +1,5 @@
 # EcoEye
-![Logo EcoEye](app/src/main/res/drawable/logo1.png)
+![Logo EcoEye](images/Frame 1.png)
 
 ## Panoramica del Progetto
 
@@ -29,7 +29,7 @@ EcoEye è un sistema innovativo progettato per facilitare la comunicazione con p
 
 ## Architettura
 
-![Diagramma di Architettura](app/src/main/res/drawable/diagramma_di_architettura_drawio.png)
+![Diagramma di Architettura](images/Diagramma di Architettura.drawio.png)
 
 ## Contatti
 Per maggiori informazioni [felizianiale34@gmail.com](mailto:felizianiale34@gmail.com)
