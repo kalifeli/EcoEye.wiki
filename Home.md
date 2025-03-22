@@ -1,5 +1,5 @@
 # EcoEye
-![Logo EcoEye](images/Frame 1.png)
+![Logo EcoEye](images/logo.png)
 
 ## Panoramica del Progetto
 
