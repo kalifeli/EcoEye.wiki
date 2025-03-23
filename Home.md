@@ -1,5 +1,6 @@
 # EcoEye
-![Logo EcoEye](images/logo.png)
+![Frame 1](https://github.com/user-attachments/assets/83c2e271-cfb2-40bb-b551-5312aeab11ac)
+
 
 ## Panoramica del Progetto
 
@@ -28,8 +29,7 @@ EcoEye è un sistema innovativo progettato per facilitare la comunicazione con p
 - [Riferimenti e Risorse](Riferimenti.md)
 
 ## Architettura
-
-![Diagramma di Architettura](images/Diagramma_di_Architettura.drawio.png)
+![Diagramma di Architettura drawio](https://github.com/user-attachments/assets/dead45da-b869-46df-910b-453711590905)
 
 ## Contatti
 Per maggiori informazioni [felizianiale34@gmail.com](mailto:felizianiale34@gmail.com)
