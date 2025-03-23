@@ -29,7 +29,8 @@ EcoEye è un sistema innovativo progettato per facilitare la comunicazione con p
 - [Riferimenti e Risorse](Riferimenti.md)
 
 ## Architettura
-![Diagramma di Architettura drawio](https://github.com/user-attachments/assets/dead45da-b869-46df-910b-453711590905)
+![Diagramma di Architettura drawio-2](https://github.com/user-attachments/assets/777a9d5b-68aa-4882-967d-cd37048fe3f3)
+
 
 ## Contatti
 Per maggiori informazioni [felizianiale34@gmail.com](mailto:felizianiale34@gmail.com)
