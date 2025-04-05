@@ -1,0 +1,24 @@
+#Wi-Fi su ESP-32
+In questa sezione tratteremo l'utilizzo del Wi-Fi sfruttando il nostro microcontrollore. Approfondiremo le sue configurazioni, la ricerca delle reti disponibili, come creare una connessione stabile e tutto ciò che riguarda l'indirizzo IP del nostro dispositivo.
+
+## Configurazioni 
+Prima di iniziare la trattazione di questa tematica, ricordiamo alcuni termini utili al fine di comprendere la spiegazione.
+Un Access Point rappresente un dispositivo esistente nella rete che offre connessione. Un dispositivo può connettersi ad esso per iniziare a trasmettere/ricevere dati sulla rete.
+Una Stazione invece è un termine utilizzato per indicare tutti quei dispositivi che 
+### Wi-Fi Station Mode
+E' la modalità in cui un dispositivo si comporta come un cliente della rete Wi-Fi. L'ESP-32 si connette ad un Access Point esistente! 
+![image](https://github.com/user-attachments/assets/a68fcdc1-8b07-41f5-879b-95de2f0619c5)
+Nello specifico ecco cosa avviene:
+- l'esp-32 effettua una scansione dei canali Wi-Fi disponibili
+- Seleziona una rete tra quelli visibili (SSID)
+- Avvia una procedura che permette l'autenticazione e l'associazione
+- Una volta associato riceve un indirizzo IP dal router e può iniziare a trasmettere o ricevere i dati dalla rete
+Il dispositivo esp-32 nel progetto svolgerà proprio il ruolo di stazione. Infatti si connetterà ad una rete esistente e inzierà il processo di trasmissione dei dati relativi al parlato registrato sulla rete per poi attendere una risposta.
+Analizzeremo per completezza anche le altre due modalità.
+### Access-Point Wi-Fi
+L'esp-32 creare una propria rete Wi-Fi alla quale i dispositivi possono collegarsi.
+![image](https://github.com/user-attachments/assets/90c69a96-06a1-4e6c-8396-35e7b013a993)
+- l'esp32 crea la rete e fornisce ad essa un nome identificativo (SSID)
+- Inizia a trasmettere u "beacon" per avvertire i dispositivi vicini della sua presenza
+### Wi-Fi Station Mode + AP
+L'esp-32 può comportarti anche simultaneamente come Access Point e Station.
