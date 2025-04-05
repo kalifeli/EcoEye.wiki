@@ -29,8 +29,7 @@ Stampare lo stato della connessione sul Monitor seriale può aiutare a comprende
 Controllare continuamente lo stato della connessione può risultare svantaggioso, per questo l'aggiunta di un delay di qualche secondo tra un tentativo e il successivo è ottimale.
 
 Riporto qui la classe completa:
-<pre> ```cpp 
-void setupWiFI(){
+<pre> ```cpp void setupWiFI(){
   WiFi.mode(WIFI_STA);
   WiFi.begin(ssid, password); 
 
@@ -41,8 +40,7 @@ void setupWiFI(){
   Serial.print("\nConnesso alla rete Wi-Fi");
   Serial.print("Local ESP32 IP: ");
   Serial.print(WiFi.localIP());
-}
- ``` </pre>
+} ``` </pre>
 
 Analizzeremo per completezza anche le altre due modalità.
 
