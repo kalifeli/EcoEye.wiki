@@ -6,15 +6,18 @@ Prima di iniziare la trattazione di questa tematica, ricordiamo alcuni termini u
 Un Access Point rappresente un dispositivo esistente nella rete che offre connessione. Un dispositivo può connettersi ad esso per iniziare a trasmettere/ricevere dati sulla rete.
 Una Stazione invece è un termine utilizzato per indicare tutti quei dispositivi che 
 ### Wi-Fi Station Mode
-E' la modalità in cui un dispositivo si comporta come un cliente della rete Wi-Fi. L'ESP-32 si connette ad un Access Point esistente!
+E' la modalità in cui un dispositivo si comporta come un cliente della rete Wi-Fi. L'ESP32 si connette ad un Access Point esistente!
  
 ![image](https://github.com/user-attachments/assets/a68fcdc1-8b07-41f5-879b-95de2f0619c5)
 
 Nello specifico ecco cosa avviene:
-- l'esp-32 effettua una scansione dei canali Wi-Fi disponibili
+- l'ESP32 effettua una scansione dei canali Wi-Fi disponibili
 - Seleziona una rete tra quelli visibili (SSID)
 - Avvia una procedura che permette l'autenticazione e l'associazione
 - Una volta associato riceve un indirizzo IP dal router e può iniziare a trasmettere o ricevere i dati dalla rete
+Questa rappresenta la modalità Wi-Fi di default all'interno dell'ESP32. Il microcontrollore si connette alla rete proprio come un computer si connette con un router. Se il router è connesso ad internet, allora il nostro ESP32 è pronto a scambiare informazioni.
+Un microcontrollore in questa configurazione può fungere sia da client, inviando richieste ad altri dispositivi nella rete, oppure da server. In questo secondo caso, altri dispositivi nella rete invieranno delle richieste all' ESP32.
+
 Il dispositivo esp-32 nel progetto svolgerà proprio il ruolo di stazione. Infatti si connetterà ad una rete esistente e inzierà il processo di trasmissione dei dati relativi al parlato registrato sulla rete per poi attendere una risposta.
 Analizzeremo per completezza anche le altre due modalità.
 ### Access-Point Wi-Fi
