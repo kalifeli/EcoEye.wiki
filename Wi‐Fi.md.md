@@ -1,4 +1,4 @@
-#Wi-Fi su ESP-32
+# Wi-Fi su ESP-32
 In questa sezione tratteremo l'utilizzo del Wi-Fi sfruttando il nostro microcontrollore. Approfondiremo le sue configurazioni, la ricerca delle reti disponibili, come creare una connessione stabile e tutto ciò che riguarda l'indirizzo IP del nostro dispositivo.
 
 ## Configurazioni 
