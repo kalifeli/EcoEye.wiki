@@ -22,8 +22,9 @@ Un microcontrollore in questa configurazione può fungere sia da client, inviand
 Il dispositivo esp-32 nel progetto svolgerà proprio il ruolo di stazione. Infatti si connetterà ad una rete esistente e inzierà il processo di trasmissione dei dati relativi al parlato registrato sulla rete per poi attendere una risposta.
 
 Per stabilire una connessione con un AP disponibile nelle vicinanze, per prima cosa occorre definire due variabili che contenga `const char* ssid = "ilNomeDellaTuaRete";`, `const char* password = "laTuaPassword";`.
-Il passo successivo è quello di stabilire una connessione e verificare il suo stato attuale. Utilizziamo la funzione `WiFi.begin(ssid, password);`
-Tale funzione permette di settare la connessione e restituisce lo stato della connessione. `WL_CONNECTED` indica che la connessione è stata stabilita, mentre `WL_IDLE_STATUS` in caso contrario
+Il passo successivo è quello di stabilire una connessione e verificare il suo stato attuale. Utilizziamo la funzione `WiFi.begin(ssid, password);`.
+Tale funzione permette di settare la connessione e restituisce lo stato della connessione. `WL_CONNECTED` indica che la connessione è stata stabilita, mentre `WL_IDLE_STATUS` in caso contrario.
+
 Stampare lo stato della connessione sul Monitor seriale può aiutare a comprendere se l'associazione tra l'ESP32 e il router è avvenuta con successo. Ci sono molte funzioni che ci vengono in aiuto in questo caso.
 Controllare continuamente lo stato della connessione può risultare svantaggioso, per questo l'aggiunta di un delay di qualche secondo tra un tentativo e il successivo è ottimale.
 
@@ -41,7 +42,7 @@ void setupWiFI(){
   Serial.print("Local ESP32 IP: ");
   Serial.print(WiFi.localIP());
 }
- ```</pre>
+ ``` </pre>
 
 Analizzeremo per completezza anche le altre due modalità.
 
