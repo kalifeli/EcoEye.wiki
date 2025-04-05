@@ -6,8 +6,10 @@ Prima di iniziare la trattazione di questa tematica, ricordiamo alcuni termini u
 Un Access Point rappresente un dispositivo esistente nella rete che offre connessione. Un dispositivo può connettersi ad esso per iniziare a trasmettere/ricevere dati sulla rete.
 Una Stazione invece è un termine utilizzato per indicare tutti quei dispositivi che 
 ### Wi-Fi Station Mode
-E' la modalità in cui un dispositivo si comporta come un cliente della rete Wi-Fi. L'ESP-32 si connette ad un Access Point esistente! 
+E' la modalità in cui un dispositivo si comporta come un cliente della rete Wi-Fi. L'ESP-32 si connette ad un Access Point esistente!
+ 
 ![image](https://github.com/user-attachments/assets/a68fcdc1-8b07-41f5-879b-95de2f0619c5)
+
 Nello specifico ecco cosa avviene:
 - l'esp-32 effettua una scansione dei canali Wi-Fi disponibili
 - Seleziona una rete tra quelli visibili (SSID)
