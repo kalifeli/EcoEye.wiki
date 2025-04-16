@@ -1,7 +1,6 @@
 # Architettura 
 In questa sezione vengono descritti in dettaglio i componenti hardware e software impiegati nel progetto, illustrandone il funzionamento e le modalità di interazione. Per ciascun componente sono fornite spiegazioni tecniche e porzioni di codice, utili a comprendere le funzionalità e le modalità di configurazione.
-
-Foto
+![Screenshot 2025-04-16 alle 11 41 37](https://github.com/user-attachments/assets/a5c77bc9-cb80-478a-8cbd-2ac6700e3eac)
 
 ## Display OLED 0.96'
 ### Introduzione
@@ -20,4 +19,3 @@ Ma adesso andiamo un po più nello specifico.
 Per prima cosa occorre effettuare il collegamento fisico tra il display e il microcontrollore:
 ![Screenshot 2025-04-16 alle 11 40 52](https://github.com/user-attachments/assets/6484dc3a-1e19-47c2-b318-d67074a187b3)
 
-![Screenshot 2025-04-16 alle 11 41 37](https://github.com/user-attachments/assets/a5c77bc9-cb80-478a-8cbd-2ac6700e3eac)
