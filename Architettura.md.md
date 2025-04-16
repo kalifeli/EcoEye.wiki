@@ -42,7 +42,7 @@ Per inizializzare il display occorre prima creare un oggetto Adafruit_SSD1306 e 
 La libreria `Adafruit_SSD1306.h` mette a disposizione funzioni per gestire la visualizzazione del testo sul display.
 Il seguente snippet di codice mostra l'inizializzazione del display e una funzione per aggiornare il contenuto visualizzatile.
 
-```
+```c
 Adafruit_SSD1306 display(SCREEN_WIDTH,SCREEN_HEIGHT, &Wire, OLED_RESET);
 
 void updateDisplay(String message){
@@ -64,7 +64,5 @@ void setupDisplay(){
   display.clearDisplay();
   display.display();
 }
-
-```
 
 
