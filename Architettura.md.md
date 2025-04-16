@@ -13,7 +13,7 @@ Abbiamo quindi bisogno di solamente due linee di comunicazione:
 - SCL(Serial Clock Line): linea dedicata alla sincronizzazione (clock).
 
 L'I2C lavora secondo la logica master-slave: il microcontrollore funge da master, decide quando e con chi comunicare, mentre il display da slave.
-Il funzionamento e l'interazione tra il display e altri moduli è permessa anche grazie all'utilizzo di un controller, SSD1306, il quale gestisce tra le altre cose l'interfaccia di comunicazione I2C e la trasformazione dei dati in segnali elettrici per accendere i pixel del display.
+Il funzionamento e l'interazione tra il display e altri moduli è permessa grazie all'utilizzo di un controller, l'SSD1306, il quale gestisce l'interfaccia di comunicazione I2C e la trasformazione dei dati in segnali elettrici per accendere i pixel del display.
 
 ### Configurazione
 
