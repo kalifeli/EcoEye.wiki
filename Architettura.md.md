@@ -29,20 +29,18 @@ Ecco i passaggi fondamentali che ho utilizzato per interfacciarmi con il display
 2. Invio di comandi di setup: invio di byte speciali che dicono al controller come comportarsi. (es. accendi il display, imposta il cotrasto)
 3. Scrittura dei dati.
 
-Ma adesso andiamo un po più nello specifico.
-
 #### Collegamenti Software
 
-Successivamente occorre spostarsi su Arduino IDE e installare le librerie necessarie per comunicare con tale modulo. Nel particolare ci occorrono:
+E' necessario recarsi su Arduino IDE e installare alcune librerie necessarie per comunicare con tale modulo. Nel particolare ci occorrono:
 - ```Adafruit_GFX.h ```e```Adafruit_SSD1306.h```: per effettuare operazioni sul display.
 - ```Wire.h```: per utilizare l'interfaccia I2C.
 
-Per inizializzare il display occorre prima creare un oggetto Adafruit_SSD1306 e successivamente chiamare la funzione `begin(vcs, addr);` dove:
+Per inizializzare il display occorre prima creare un oggetto Adafruit_SSD1306 e successivamente chiamare la funzione di inizializzazione `begin(vcs, addr);` dove:
 - vcs: si passa solitamente SSD1306_SWITCHCAPVCC che genera il voltaggio del display dalla sorgente 3.3V
-- addr: l'indirizzo I2C del display. Ogni dispositivo collegato al bus ha un indirizzo unico a 7 bit. Questo permette al master (microcontrollore) di sapere a chi inviare i dati. Solitamente l'indirizzo corretto è 0x3C, ma si può sempre verificare con uno sketch di test.
+- addr: l'indirizzo I2C del display. Ogni dispositivo collegato al bus ha un indirizzo unico a 7 bit. Questo permette al master (microcontrollore) di sapere a chi inviare i dati. Generalmente l'indirizzo corretto è 0x3C. In ogni caso si può verificare quello corretto con uno sketch di test.
 
 La libreria `Adafruit_SSD1306.h` mette a disposizione funzioni per gestire la visualizzazione del testo sul display.
-Il seguente snippet di codice mostra l'inizializzazione del display e una funzione per aggiornare il contenuto visualizzatile sul display.
+Il seguente snippet di codice mostra l'inizializzazione del display e una funzione per aggiornare il contenuto visualizzatile.
 
 ```
 Adafruit_SSD1306 display(SCREEN_WIDTH,SCREEN_HEIGHT, &Wire, OLED_RESET);
