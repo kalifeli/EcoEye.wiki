@@ -3,6 +3,8 @@
 In questa sezione vengono descritti in dettaglio i componenti hardware e software impiegati nel progetto, illustrandone il funzionamento e le modalità di interazione. Per ciascun componente sono fornite spiegazioni tecniche e porzioni di codice, utili a comprendere le funzionalità e le modalità di configurazione.
 ![Screenshot 2025-04-16 alle 11 41 37](https://github.com/user-attachments/assets/a5c77bc9-cb80-478a-8cbd-2ac6700e3eac)
 
+Il codice è stato suddiviso in maniera modulare per garantire flessibilità e leggibilità.
+
 ## Display OLED 0.96'
 
 ### Introduzione
@@ -31,9 +33,33 @@ Successivamente occorre spostarsi su Arduino IDE e installare le librerie necess
 - ```Adafruit_GFX.h ```e```Adafruit_SSD1306.h```: per effettuare operazioni sul display.
 - ```Wire.h```: per utilizare l'interfaccia I2C.
 
-Per inizializzare il display occorre prima creare un oggetto Adafruit_SSD1306 e successivamente si chiama la funzione `begin(vcs, addr);` dove:
+Per inizializzare il display occorre prima creare un oggetto Adafruit_SSD1306 e successivamente chiamare la funzione `begin(vcs, addr);` dove:
 - vcs: si passa solitamente SSD1306_SWITCHCAPVCC che genera il voltaggio del display dalla sorgente 3.3V
 - addr: l'indirizzo I2C del display. Ogni dispositivo collegato al bus ha un indirizzo unico a 7 bit. Questo permette al master (microcontrollore) di sapere a chi inviare i dati. Solitamente l'indirizzo corretto è 0x3C, ma si può sempre verificare con uno sketch di test.
 
+```
+Adafruit_SSD1306 display(SCREEN_WIDTH,SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+void updateDisplay(String message){
+  // Aggiorna il display OLED con il testo ricevuto
+      display.clearDisplay();
+      display.setTextSize(2);
+      display.setTextColor(SSD1306_WHITE);
+      display.setCursor(0, 0);
+      display.println(message);
+      display.display();
+}
+
+void setupDisplay(){
+  // Inizializza il display OLED
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { 
+    Serial.println("SSD1306 allocation failed");
+    while(true) delay(100);
+  }
+  display.clearDisplay();
+  display.display();
+}
+
+```
 
 
