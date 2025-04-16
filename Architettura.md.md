@@ -27,7 +27,7 @@ Ma adesso andiamo un po più nello specifico.
 Per prima cosa occorre effettuare il collegamento fisico tra il display e il microcontrollore:
 ![Screenshot 2025-04-16 alle 11 40 52](https://github.com/user-attachments/assets/6484dc3a-1e19-47c2-b318-d67074a187b3)
 
-Successivamente occorre spostarsi su Arduino IDE e istallare le librerie necessarie per comunicare con tale modulo. Nel particolare ci occorrono:
+Successivamente occorre spostarsi su Arduino IDE e installare le librerie necessarie per comunicare con tale modulo. Nel particolare ci occorrono:
 - ```Adafruit_GFX.h ```e```Adafruit_SSD1306.h```: per effettuare operazioni sul display.
 - ```Wire.h```: per utilizare l'interfaccia I2C.
 
