@@ -6,15 +6,18 @@ In questa sezione vengono descritti in dettaglio i componenti hardware e softwar
 ### Introduzione
 Il display OLED viene utilizzato per visualizzare all'utente finale il risultato della trascrizione. Per poter interagire con il display viene utilizzata l'interfaccia I2C. L'I2C è un bus sincrono seriale master-slave a due fili pensato per collegare dispositivi a corto raggio.
 Abbiamo quindi bisogno di solamente due linee di comunicazione:
-- SDA(Serial Data Line): linea dedicata alla trasmissione dei dati
-- SCL(Serial Clock Line): linea dedicata alla sincronizzazione (clock)
+- SDA(Serial Data Line): linea dedicata alla trasmissione dei dati.
+- SCL(Serial Clock Line): linea dedicata alla sincronizzazione (clock).
+
 L'I2C lavora secondo la logica master-slave: il microcontrollore funge da master, decide quando e con chi comunicare, mentre il display da slave.
 Il funzionamento e l'interazione tra il display e altri moduli è permessa anche grazie all'utilizzo di un controller, SSD1306, il quale gestisce tra le altre cose l'interfaccia di comunicazione I2C e la trasformazione dei dati in segnali elettrici per accendere i pixel del display.
+
 ### Configurazione
 Ecco i passaggi fondamentali che ho utilizzato per interfacciarmi con il display nel mio progetto:
 1. Inizializzazione del bus I2C
 2. Invio di comandi di setup: invio di byte speciali che dicono al controller come comportarsi. (es. accendi il display, imposta il cotrasto)
-3. Scrittura dei dati
+3. Scrittura dei dati.
+
 Ma adesso andiamo un po più nello specifico. 
 Per prima cosa occorre effettuare il collegamento fisico tra il display e il microcontrollore:
 ![Screenshot 2025-04-16 alle 11 40 52](https://github.com/user-attachments/assets/6484dc3a-1e19-47c2-b318-d67074a187b3)
