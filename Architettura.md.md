@@ -31,4 +31,9 @@ Successivamente occorre spostarsi su Arduino IDE e istallare le librerie necessa
 - ```Adafruit_GFX.h ```e```Adafruit_SSD1306.h```: per effettuare operazioni sul display.
 - ```Wire.h```: per utilizare l'interfaccia I2C.
 
+Per inizializzare il display occorre prima creare un oggetto Adafruit_SSD1306 e successivamente si chiama la funzione `begin(vcs, addr);` dove:
+- vcs: si passa solitamente SSD1306_SWITCHCAPVCC che genera il voltaggio del display dalla sorgente 3.3V
+- addr: l'indirizzo I2C del display. Ogni dispositivo collegato al bus ha un indirizzo unico a 7 bit. Questo permette al master (microcontrollore) di sapere a chi inviare i dati. Solitamente l'indirizzo corretto è 0x3C, ma si può sempre verificare con uno sketch di test.
+
+
 
