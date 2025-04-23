@@ -5,9 +5,20 @@ In questa sezione vengono descritti in dettaglio i componenti hardware e softwar
 
 Il codice è stato suddiviso in maniera modulare per garantire flessibilità e leggibilità.
 
-## Display OLED 0.96'
+## Panoramica dei componenti
 
-### Introduzione
+1. **App Android** (Kotlin + Compose)
+2. **Modulo ESP32-WROOM-32** (WiFi + OLED)
+3. **AWS Cloud**
+ - AWS IoT Core
+ - AWS S3
+ - AWS Lambda
+ - Amazon Transcribe
+ - AWS IAM
+
+## 1. Display OLED 0.96'
+
+### 1.1 Introduzione 
 
 Il display OLED viene utilizzato per visualizzare all'utente finale il risultato della trascrizione. Per poter interagire con il display viene utilizzata l'interfaccia I2C. L'I2C è un bus sincrono seriale master-slave a due fili pensato per collegare dispositivi a corto raggio.
 Abbiamo quindi bisogno di solamente due linee di comunicazione:
@@ -15,11 +26,10 @@ Abbiamo quindi bisogno di solamente due linee di comunicazione:
 - SCL(Serial Clock Line): linea dedicata alla sincronizzazione (clock).
 
 L'I2C lavora secondo la logica master-slave: il microcontrollore funge da master, decide quando e con chi comunicare, mentre il display da slave.
+
 Il funzionamento e l'interazione tra il display e altri moduli è permessa grazie all'utilizzo di un controller, l'SSD1306, il quale gestisce l'interfaccia di comunicazione I2C e la trasformazione dei dati in segnali elettrici per accendere i pixel del display.
 
-### Funzionamento
-
-#### Collegamenti Hardware
+### 1.2 Funzionamento 
 
 Per prima cosa occorre effettuare il collegamento fisico tra il display e il microcontrollore:
 ![Screenshot 2025-04-16 alle 11 40 52](https://github.com/user-attachments/assets/6484dc3a-1e19-47c2-b318-d67074a187b3)
@@ -42,27 +52,59 @@ Per inizializzare il display occorre prima creare un oggetto Adafruit_SSD1306 e 
 La libreria `Adafruit_SSD1306.h` mette a disposizione funzioni per gestire la visualizzazione del testo sul display.
 Il seguente snippet di codice mostra l'inizializzazione del display e una funzione per aggiornare il contenuto visualizzatile.
 
+Ho introdotto la funzionalità di scorrimento orizzontale del testo nel casi in cui il messaggio da visualizzare sia troppo lungo.
+
 ```c
 Adafruit_SSD1306 display(SCREEN_WIDTH,SCREEN_HEIGHT, &Wire, OLED_RESET);
 
-void updateDisplay(String message){
-  // Aggiorna il display OLED con il testo ricevuto
-      display.clearDisplay();
-      display.setTextSize(2);
-      display.setTextColor(SSD1306_WHITE);
-      display.setCursor(0, 0);
-      display.println(message);
-      display.display();
-}
-
-void setupDisplay(){
-  // Inizializza il display OLED
-  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { 
-    Serial.println("SSD1306 allocation failed");
+void setupDisplay() {
+  messaggioRapido = "";
+  Wire.begin();
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("SSD1306 init failed");
     while(true) delay(100);
   }
   display.clearDisplay();
   display.display();
 }
+
+void updateDisplay(const char* message) {
+  //Preparazione del display
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setTextWrap(false);
+
+  // Misura il bounding box del testo
+  int16_t  x0, y0;
+  uint16_t w,  h;
+  display.getTextBounds(message, 0, 0, &x0, &y0, &w, &h);
+
+  // Se il testo entra tutto nello schermo, viene mostrato al centro
+  if (w <= SCREEN_WIDTH) {
+    int16_t cx = (SCREEN_WIDTH  - w) / 2;  // centro orizzontale
+    int16_t cy = (SCREEN_HEIGHT - h) / 2;  // centro verticale
+    display.setCursor(cx, cy);
+    display.println(message);
+    display.display();
+    return;
+  }
+
+  //Altrimenti scrolla orizzontalmente
+  const int totalScroll = w + SCREEN_WIDTH;   // pixel totali da percorrere
+  const uint16_t delayMs = 100;               // ms tra uno step e l’altro
+
+  for (int offset = 0; offset < totalScroll; offset++) {
+    display.clearDisplay();
+    // posiziona il testo in modo che scorra
+    display.setCursor(SCREEN_WIDTH - offset, (SCREEN_HEIGHT - h) / 2);
+    display.println(message);
+    display.display();
+    delay(delayMs);
+  }
+}
+
+
+
 
 
