@@ -9,12 +9,12 @@ Il codice è stato suddiviso in maniera modulare per garantire flessibilità e l
 
 1. **App Android** (Kotlin + Compose)
 2. **Modulo ESP32-WROOM-32** (WiFi + OLED)
-3. **AWS Cloud**
- - AWS IoT Core
- - AWS S3
- - AWS Lambda
- - Amazon Transcribe
- - AWS IAM
+3. **AWS Cloud**:
+   - AWS IoT Core
+   - AWS S3
+   - AWS Lambda
+   - Amazon Transcribe
+   - AWS IAM
 
 ## 1. Display OLED 0.96'
 
