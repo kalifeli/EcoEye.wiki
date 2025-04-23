@@ -10,7 +10,7 @@ EcoEye è un prototipo che combina mobile, IoT e Cloud:
 - **App Android**  
   - Sviluppata in Kotlin con Jetpack Compose  
   - Registra flussi audio continui dal microfono  
-  - Carica file `.m4a` su **Amazon S3** via Amplify  
+  - Carica file `.m4a` su Amazon S3 via Amplify  
 
 - **Amazon S3**  
   - Due bucket separati:  
@@ -37,6 +37,5 @@ EcoEye è un prototipo che combina mobile, IoT e Cloud:
   - Parsing del JSON con ArduinoJson  
   - Visualizza il testo su display OLED 0,96″ via I2C 
  
-![Schema_Funzionamento_EcoEye drawio](https://github.com/user-attachments/assets/34d50a19-cb4a-4e24-aec9-d5402cb89560)
 
 
