@@ -20,7 +20,35 @@ Il codice è stato suddiviso in maniera modulare per garantire flessibilità e l
 
 ### 1.1 Introduzione
 
-L'applicazione Android è stata sviluppata utilizzando Kotlin e Jetpack Compose. L'app sfrutta il microfono dello smartphone per catturare il parlato e inviarlo al servizio di trascrizione. L'interfaccia inoltre, mette a disposizione dei messaggi pre impostati che agevolano quelle conversazioni semplici e veloci, evitando la necessità di registrare dell'audio.
+EcoEye Glasses si interfaccia con un'applicazione Android che consente di:
+* Registrare flussi audio dal microfono
+* Salvare il file audio in formato `.m4a` nello storage privato dello smartphone
+* Interfacciarsi con il servizio S3
+* usufruire di messaggi pre-composti per una comunicazione veloce e semplice
+* comunicare utilizzando il protocollo di comunicazione MQTT
+
+### 1.2 Architettura a Blocchi
+
+1. UI(Jetpack Compose)
+ * Schermata Home (`Home Screen`)
+   * Pulsante per avviare e interrompere la registrazione
+   * Griglia di messaggi rapidi
+2. Logica di registrazione: la classe `AudioRecorderManager` gestisce la registrazione audio dal microfono del dispositivo e l'upload su AWS S3.
+3. ViewModel MQTT: gestisce connessione, stato e pubblicazione dei JSON.
+4. Messaggi Rapidi: la classe Enum `QuickMessage​` rappresenta una lista tipizzata di frasi utili alla comunicazione quotidiana.
+5. Verifica e Richiesta Permessi: la classe `MainActivity` contiene la funzione per la verifica e la richiesta dei permessi e la configurazione del servizio Amplify.
+
+#### UI (Jetpack Compose)
+
+La _Home_ rappresenta l'unica schermata dell'applicazione e incapsula:
+* Una sezione per registrare il parlato: questa funzionalità è permessa dall'utilizzo di un bottone con l'icona di un microfono. La registrazione viene avviata solo in caso di connessione ad internet.
+ - con un solo click sul bottone si inizia la registrazione
+ - con un ulteriore click si interrompe il processo di registrazione
+
+Una griglia a due colonne introduce all'utente la sezione _Messaggi Rapidi_. Tale porzione di UI mette a disposizione dell'utente dei messaggi rapidi utili all'utente per velocizzare, nei casi più semplici, la comunicazione. L'interfaccia può essere scrollata grazie alla funzione `LazyVerticalGrid`, permettendo all'utente di selezionare **risposte immediate** o **domande** da porre alla persona non udente.
+
+
+
 
 
 
