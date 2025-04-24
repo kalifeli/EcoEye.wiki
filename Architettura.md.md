@@ -18,12 +18,20 @@ Il codice è stato suddiviso in maniera modulare per garantire flessibilità e l
 
 ## 1. App Android
 
-### 1,1 Introduzione
+### 1.1 Introduzione
+
+L'applicazione Android è stata sviluppata utilizzando Kotlin e Jetpack Compose. L'app sfrutta il microfono dello smartphone per catturare il parlato e inviarlo al servizio di trascrizione. L'interfaccia inoltre, mette a disposizione dei messaggi pre impostati che agevolano quelle conversazioni semplici e veloci, evitando la necessità di registrare dell'audio.
 
 
-## 1. Display OLED 0.96'
 
-### 1.1 Introduzione 
+
+
+
+
+
+## 2. Display OLED 0.96'
+
+### 2.1 Introduzione 
 
 Il display OLED viene utilizzato per visualizzare all'utente finale il risultato della trascrizione. Per poter interagire con il display viene utilizzata l'interfaccia I2C. L'I2C è un bus sincrono seriale master-slave a due fili pensato per collegare dispositivi a corto raggio.
 Abbiamo quindi bisogno di solamente due linee di comunicazione:
