@@ -16,6 +16,11 @@ Il codice è stato suddiviso in maniera modulare per garantire flessibilità e l
    - Amazon Transcribe
    - AWS IAM
 
+## 1. App Android
+
+### 1,1 Introduzione
+
+
 ## 1. Display OLED 0.96'
 
 ### 1.1 Introduzione 
