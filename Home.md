@@ -1,4 +1,4 @@
-# EcoEye
+# EcoEye: Comunicazione Vocale e a Messaggi Istantanei per Persone Non Udenti
 ![Frame 1](https://github.com/user-attachments/assets/83c2e271-cfb2-40bb-b551-5312aeab11ac)
 
 
