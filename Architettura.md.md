@@ -29,24 +29,40 @@ EcoEye Glasses si interfaccia con un'applicazione Android che consente di:
 
 ### 1.2 Architettura a Blocchi
 
-1. UI(Jetpack Compose)
+1. **UI(Jetpack Compose)**
  * Schermata Home (`Home Screen`)
    * Pulsante per avviare e interrompere la registrazione
    * Griglia di messaggi rapidi
-2. Logica di registrazione: la classe `AudioRecorderManager` gestisce la registrazione audio dal microfono del dispositivo e l'upload su AWS S3.
-3. ViewModel MQTT: gestisce connessione, stato e pubblicazione dei JSON.
-4. Messaggi Rapidi: la classe Enum `QuickMessage​` rappresenta una lista tipizzata di frasi utili alla comunicazione quotidiana.
-5. Verifica e Richiesta Permessi: la classe `MainActivity` contiene la funzione per la verifica e la richiesta dei permessi e la configurazione del servizio Amplify.
+2. **Logica di registrazione**: la classe `AudioRecorderManager` gestisce la registrazione audio dal microfono del dispositivo e l'upload su AWS S3.
+3. **ViewModel MQTT**: gestisce connessione, stato e pubblicazione dei JSON.
+4. **Messaggi Rapidi**: la classe Enum `QuickMessage​` rappresenta una lista tipizzata di frasi utili alla comunicazione quotidiana.
+5. **Verifica e Richiesta Permessi**: la classe `MainActivity` contiene la funzione per la verifica e la richiesta dei permessi e la configurazione del servizio Amplify.
 
 #### UI (Jetpack Compose)
 
-La _Home_ rappresenta l'unica schermata dell'applicazione e incapsula:
-* Una sezione per registrare il parlato: questa funzionalità è permessa dall'utilizzo di un bottone con l'icona di un microfono. La registrazione viene avviata solo in caso di connessione ad internet.
- - con un solo click sul bottone si inizia la registrazione
- - con un ulteriore click si interrompe il processo di registrazione
+La **Home** rappresenta l'unica schermata dell'applicazione e incapsula:
+* Una sezione per registrare il parlato: questa funzionalità è permessa dall'utilizzo di un _bottone_ con l'icona di un _microfono_. La registrazione viene avviata solo in caso di connessione ad internet.
+ - con un solo click sul bottone si _inizia la registrazione_
+ - con un ulteriore click si _interrompe_ il processo di _registrazione_
 
-Una griglia a due colonne introduce all'utente la sezione _Messaggi Rapidi_. Tale porzione di UI mette a disposizione dell'utente dei messaggi rapidi utili all'utente per velocizzare, nei casi più semplici, la comunicazione. L'interfaccia può essere scrollata grazie alla funzione `LazyVerticalGrid`, permettendo all'utente di selezionare **risposte immediate** o **domande** da porre alla persona non udente.
+Una griglia a due colonne introduce all'utente la sezione **Messaggi Rapidi**. Tale porzione di UI mette a disposizione dell'utente dei messaggi rapidi utili all'utente per _velocizzare_, nei casi più semplici, la _comunicazione_. L'interfaccia può essere scrollata grazie alla funzione `LazyVerticalGrid`, permettendo all'utente di selezionare _risposte immediate_ o _domande_ da porre alla persona non udente.
 
+#### Logica di registrazione
+
+La classe `AudioRecorderManager` contiene la logica di registrazione del parlato, il salvataggio locale della registrazione e il successivo caricamento su un bucket S3. 
+
+Il framework Android mette a disposizione la classe `MediaRecorder` per acquisire e codificare una serie di formati audio e video.
+Nel seguente progetto tale classe è stata utilizzata per:
+* permettere l'acquisizione dell'audio dal microfono del dispositivo Android
+* salvare l'audio 
+
+Per usufruire del microfono dello smartphone è necessario includere il seguente permesse nel file `Manifest`:
+
+```
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+```
+
+Tale permesso deve essere concesso dall'utente in fase di esecuzione dell'applicazione. L'utente può scegliere, attraverso un banner, se concedere l'autorizzazione all'uso del microfono o meno. Questo processo è necessario in quanto si sta richiedendo l'accesso ad una risorsa pericolosa per la privacy dell'utente.
 
 
 
