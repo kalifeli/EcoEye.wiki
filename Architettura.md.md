@@ -42,8 +42,8 @@ EcoEye Glasses si interfaccia con un'applicazione Android che consente di:
 
 La **Home** rappresenta l'unica schermata dell'applicazione e incapsula:
 * Una sezione per registrare il parlato: questa funzionalità è permessa dall'utilizzo di un _bottone_ con l'icona di un _microfono_. La registrazione viene avviata solo in caso di connessione ad internet.
- - con un solo click sul bottone si _inizia la registrazione_
- - con un ulteriore click si _interrompe_ il processo di _registrazione_
+  * con un solo click sul bottone si _inizia la registrazione_
+  * con un ulteriore click si _interrompe_ il processo di _registrazione_
 
 Una griglia a due colonne introduce all'utente la sezione **Messaggi Rapidi**. Tale porzione di UI mette a disposizione dell'utente dei messaggi rapidi utili all'utente per _velocizzare_, nei casi più semplici, la _comunicazione_. L'interfaccia può essere scrollata grazie alla funzione `LazyVerticalGrid`, permettendo all'utente di selezionare _risposte immediate_ o _domande_ da porre alla persona non udente.
 
@@ -56,7 +56,7 @@ Nel seguente progetto tale classe è stata utilizzata per:
 * permettere l'acquisizione dell'audio dal microfono del dispositivo Android
 * salvare l'audio 
 
-Per usufruire del microfono dello smartphone è necessario includere il seguente permesse nel file `Manifest`:
+Per usufruire del microfono dello smartphone è necessario includere il seguente permesso nel file `Manifest`:
 
 ```
 <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -64,14 +64,94 @@ Per usufruire del microfono dello smartphone è necessario includere il seguente
 
 Tale permesso deve essere concesso dall'utente in fase di esecuzione dell'applicazione. L'utente può scegliere, attraverso un banner, se concedere l'autorizzazione all'uso del microfono o meno. Questo processo è necessario in quanto si sta richiedendo l'accesso ad una risorsa pericolosa per la privacy dell'utente.
 
+Per utilizzare le funzionalità di tale classe, iniziamo creandone un'istanza.
+
+```kotlin
+recorder = MediaRecorder().apply {
+            setAudioSource(MediaRecorder.AudioSource.MIC) // indichiamo la sorgente dell'audio: in questo caso utilizzeremo il microfono
+            setOutputFormat(MediaRecorder.OutputFormat.MPEG_4) // indichiamo il formato dell'audio generato 
+            setAudioEncoder(MediaRecorder.AudioEncoder.AAC) // indichiamo l'utilizzo di una codifica AAC (codifica avanzata)
+            setOutputFile(outputFile!!.absolutePath) // indichiamo il percorso del file di output
+            prepare() // completiamo l'inizializzazione
+        }
+```
+Osserviamo ora nel dettaglio le funzionalità offerte dalla classe `AudioRecorderManager`
+* `startRecording()`: Avvia la registrazione audio.
+  * Crea un file univoco in filesDir con suffisso .m4a
+  * Configura MediaRecorder con sorgente MIC, formato MPEG_4 e codifica AAC
+  * Prepara e avvia la cattura audio (`start()`).
+  
+    ```kotlin
+    fun startRecording(){
+        val file = File(context.filesDir, "file_${System.currentTimeMillis()}.m4a")
+        outputFile = file
+        recorder = MediaRecorder().apply {
+            setAudioSource(MediaRecorder.AudioSource.MIC)
+            setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            setOutputFile(outputFile!!.absolutePath)
+            prepare()
+            start()
+        }
+    }
+    ```
+ 
+* `stopRecording()`: Termina la registrazione audio e avvia l'upload del file su S3.
+   * Ferma(`stop()`) e rilascia il MediaRecorder (`release()`)
+   * Verifica che il file sia stato inizializzato
+   * Chiama uploadFile() per inviare il file al bucket S3
+     ```kotlin
+     fun stopRecording(){
+        // Ferma e rilascia il recorder, se esiste
+        recorder?.apply {
+            stop()
+            release()
+        }
+        recorder = null
+
+        // Verifica che sia presente un file di output
+        val file = outputFile
+        if(file == null){
+            Log.e("AudioRecorderManager", "stopRecording chiamato senza startRecording")
+            return
+        }
+
+        // Upload asincrono del file audio
+        outputFile?.let { uploadFile(it) }
+     }
+     ```
 
 
+* `uploadFile()`: Carica il file audio specificato su AWS S3 utilizzando Amplify Storage.
+   * Genera una chiave univoca nel bucket (prefisso "uploads/")
+   * Gestisce callback di successo ed errore con log
+     ```kotlin
+     private fun uploadFile(outputFile: File){
+        val key = "uploads/${outputFile.name}"
+        Amplify.Storage.uploadFile(
+            key,
+            outputFile,
+            { Log.i("Amplify", "File audio caricato correttamente")},
+            {Log.e("Amplify","Caricamento File fallito", it)}
+        )
+     }
+     ```
+  L'applicazione Android comunica con i servizi AWS attraverso **Amplify**, un servizio di Amazon Web Service che ho sfruttato per : 
+   * Collegare la mia app  al bucket S3.
+   * Gestire in automatico i permessi di accesso (chi può leggere o scrivere).
+   * Eseguire l’upload con pochissime righe di codice.
+  
+  **Amplify CLI** è un interfaccia a linea di comando, messa a disposizione da Amplify, utile per:
+   * inizializzare il progetto (`amplify init`),
+   * configurare il progetto (`amplify configure`),
+   * aggiungere delle funzionalità: autenticazione (`amplify and auth`) e lo storage (`amplify and storage`).
 
+> il servizio CLI “costruisce” e “mantiene” l' infrastruttura _serverless_ in AWS.
 
-
-
-
-
+  Le **Librerie di Amplify** mi hanno fornito API di alto livello da integrare nel codice per "parlare" con le risorse AWS già create dal CLI. In particolare ho sfruttato:
+   * `libs.core` : libreria di base di amplify che gestisce il caricamento dei diversi plugin. Permette inoltre l'inizializzazione di     Amplify all'avvio dell'app. 
+   * `libs.aws.auth.cognito`: fornisce il plugin `Auth` per Amplify.
+   * `libs.aws.storage.s3`: fornisce il plugin `Storage` per Amplify, che incapsula le interazioni con S3.
 
 ## 2. Display OLED 0.96'
 
@@ -161,8 +241,3 @@ void updateDisplay(const char* message) {
     delay(delayMs);
   }
 }
-
-
-
-
-
