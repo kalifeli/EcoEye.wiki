@@ -158,7 +158,7 @@ Vedremo nel paragrafo dedicato al cloud i dettagli sul funzionamento di questi s
 
 #### MqttViewModel
 
-Se la classe `AudioRecorderManager` si comporta come una Repository che si interfaccia "direttamente" con i servizi AWS, l'`MqttViewModel` contiene l'intera logica e comunica sia con la UI che con la Reposity garantendo:
+Se la classe `AudioRecorderManager` si comporta come una Repository che si interfaccia "direttamente" con i servizi AWS, l'`MqttViewModel` contiene l'intera logica per la comunicazione tramite WiFi e comunica sia con la UI che con la Reposity garantendo:
   * modularità,
   * scalabilità,
   * separation of concerns.
