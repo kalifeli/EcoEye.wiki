@@ -148,10 +148,29 @@ Osserviamo ora nel dettaglio le funzionalità offerte dalla classe `AudioRecorde
 
 > il servizio CLI “costruisce” e “mantiene” l' infrastruttura _serverless_ in AWS.
 
-  Le **Librerie di Amplify** mi hanno fornito API di alto livello da integrare nel codice per "parlare" con le risorse AWS già create dal CLI. In particolare ho sfruttato:
+
+   Le **Librerie di Amplify** mi hanno fornito API di alto livello da integrare nel codice per "parlare" con le risorse AWS già create dal CLI. In particolare ho sfruttato:
    * `libs.core` : libreria di base di amplify che gestisce il caricamento dei diversi plugin. Permette inoltre l'inizializzazione di     Amplify all'avvio dell'app. 
    * `libs.aws.auth.cognito`: fornisce il plugin `Auth` per Amplify.
    * `libs.aws.storage.s3`: fornisce il plugin `Storage` per Amplify, che incapsula le interazioni con S3.
+
+Vedremo nel paragrafo dedicato al cloud i dettagli sul funzionamento di questi servizi.
+
+#### MqttViewModel
+
+Se la classe `AudioRecorderManager` si comporta come una Repository che si interfaccia "direttamente" con i servizi AWS, l'`MqttViewModel` contiene l'intera logica e comunica sia con la UI che con la Reposity garantendo:
+  * modularità,
+  * scalabilità,
+  * separation of concerns.
+
+La classe mette a disposizione i seguenti metodi:
+  * `startRecording()`
+  * `stopRecording()`
+  * `connectAWS()`
+  * `publishAWS()`
+
+Non riporterò l'intero codice ma esclusivamente funzionalità rilevanti e che non sono state già descritte.
+
 
 ## 2. Display OLED 0.96'
 
