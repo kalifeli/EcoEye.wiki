@@ -6,17 +6,15 @@
 
 EcoEye è un sistema innovativo progettato per facilitare la comunicazione con persone non udenti, sfruttando la trascrizione vocale per convertire il parlato in testo e visualizzarlo in tempo reale. L’idea nasce da un’esperienza personale: il progetto è ispirato dalla necessità di comunicare in modo efficace con un familiare anziano che ha perso l’udito, rendendo così la comunicazione quotidiana più accessibile.
 
+> Il progetto attualmente è solo un punto di partenza, molto utile per iniziare ad approfondire sia teoricamente che nella pratica alcuni strumenti utilizzabili anche in futuro! 
+
 ## Obiettivi
 
-- **Sviluppo Applicazione Android**: creazione di un'applicazione Android che consenta di comunicare con il dispositivo;
-- **Interfaccia Utente**: Creare un'interfaccia utente moderna e semplice utilizzando Jetpack Compose;
-- **Speech-to-Text:** Utilizzare le API Android per convertire il parlato in testo.
-- **Predisposizione di risposte rapide**: fornire delle risposte e domande rapide che permettano una comunicazione veloce con l'anziano non udente;
-- **Inizializzazione modulo ESP32**: Inizializzazione del modulo ESP32 come un dispositivo BLE e server GATT;
-- **Scansione BLE**: Scansione dei dispositivi nelle vicinanze per poter trovare il dispositivo "EcoEye Glasses";
-- **Connessione BLE**: Connessione al dispositivo "EcoEye Glasses";
-- **Comunicazione BLE** : Garantire uno scambio di dati tra l'applicazione e "EcoEye Glasses";
-- **Visualizzazione del testo**: Gestire la visualizzazione del testo su un display OLED;
+Propongo in maniera estremamente sintetica gli obiettivi del progetto. Nei prossimi paragrafi verrà sviluppato ogni obiettivo nel dettaglio, dando la possibilità al lettore di comprendere appieno il processo di sviluppo del progetto.
+
+* **Applicazione Android**: creazione di un'app Android che collabori con il microcontrollore ESP32.
+* **Ricezione e trascrizione del parlato**: registrare il parlato e trascriverlo in testo sfruttando il servizio Amazon Transcribe.
+* **Visualizzazione trascrizione**: mostrare la trascrizione su un display OLED 0.96' connesso all'ESP32.
 
 ## Struttura della documentazione
 
