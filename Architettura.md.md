@@ -146,10 +146,9 @@ Osserviamo ora nel dettaglio le funzionalità offerte dalla classe `AudioRecorde
    * configurare il progetto (`amplify configure`),
    * aggiungere delle funzionalità: autenticazione (`amplify and auth`) e lo storage (`amplify add storage`).
 
-> il servizio CLI “costruisce” e “mantiene” l' infrastruttura _serverless_ in AWS.
+  > il servizio CLI “costruisce” e “mantiene” l' infrastruttura _serverless_ in AWS.
 
-
-   Le **Librerie di Amplify** mi hanno fornito API di alto livello da integrare nel codice per "parlare" con le risorse AWS già create dal CLI. In particolare ho sfruttato:
+  Le **Librerie di Amplify** mi hanno fornito API di alto livello da integrare nel codice per "parlare" con le risorse AWS già create dal CLI. In particolare ho sfruttato:
    * `libs.core` : libreria di base di amplify che gestisce il caricamento dei diversi plugin. Permette inoltre l'inizializzazione di     Amplify all'avvio dell'app. 
    * `libs.aws.auth.cognito`: fornisce il plugin `Auth` per Amplify.
    * `libs.aws.storage.s3`: fornisce il plugin `Storage` per Amplify, che incapsula le interazioni con S3.
@@ -169,7 +168,64 @@ La classe mette a disposizione i seguenti metodi:
   * `connectAWS()`
   * `publishAWS()`
 
-Non riporterò l'intero codice ma esclusivamente funzionalità rilevanti e che non sono state già descritte.
+In questo file lavoreremo con le seguenti classi:
+  * `AWSIotMqttManager(clientID, endpoint)` : si occupa di gestire la comunicazione MQTT
+  * variabile `isConnected`: indica lo stato della connessione al broker MQTT (AWS IoT)
+  * variabile `credentialProvider`: istanza della classe `CognitoCachingCredentialsProvider`. Fornisce le credenziali temporanee di AWS attraverso Cognito.
+
+Di seguito riporterò la spiegazione relativa a quelle funzionalità che non sono state già descritte.
+
+* `connectAWS()` : la funzione si occupa di stabilisce la connessione con il servizio AWS IoT Core. 
+   * Vengono utilizzate le credenziali di autenticazione fornite da AWS Cognito. 
+   * Lo stato della connessione viene monitorato tramite Log che indicano situazioni di successo, fallimento o nuovi tentativi nella connessione al servizio. 
+   * Infine la variabile `isConnected` viene utilizzata per memorizzare lo stato della connessione. La UI in questo modo può conoscere in ogni istante se il dispositivo è riuscito ad accedere al servizio, mettendo a disposizione le varie funzionalità.
+
+      ````kotlin
+      fun connectAWS(){
+        mqttManager.connect(credentialProvider) { status, throwable ->
+            when (status) {
+                AWSIotMqttClientStatusCallback.AWSIotMqttClientStatus.Connected -> {
+                    Log.i("MQTT","Connesso ad AWS IoT")
+                    _isConnected.value = true
+                }
+                AWSIotMqttClientStatusCallback.AWSIotMqttClientStatus.ConnectionLost -> {
+                    Log.w("MQTT","Connessione persa", throwable)
+                    _isConnected.value = false
+                }
+                AWSIotMqttClientStatusCallback.AWSIotMqttClientStatus.Reconnecting -> {
+                    Log.i("MQTT","Riconnessione in corso")
+                    _isConnected.value = false
+                }
+                else -> {
+                    Log.i("MQTT","Stato MQTT: $status")
+                }
+            }
+        }
+      }
+      ````
+* `publishAWS()`: Pubblica un JSON contenente la trascrizione sul topic MQTT. In particolare:
+   * Definisce la struttura del payload JSON 
+   * Utilizza `mqttManager` e il metodo `mqttManager.publishString(formato, topic, QoS)`per pubblicare la stringa.
+
+   ```kotlin
+   fun publishAWS(testo: String){
+        // Costruzione del payload JSON
+        val json = JSONObject()
+            .put("transcription", testo)
+            .toString()
+
+        try {
+            mqttManager.publishString(
+                json,
+                AWS_IOT_SUBSCRIBE_TOPIC,
+                AWSIotMqttQos.QOS0
+            )
+            Log.i("MQTT","Messaggio pubblicato: $json")
+        } catch (e: Exception) {
+            Log.e("MQTT","Errore publishString", e)
+        }
+   }
+   ```
 
 
 ## 2. Display OLED 0.96'
