@@ -12,6 +12,16 @@ EcoEye è un prototipo che combina mobile, IoT e Cloud:
   - Registra flussi audio continui dal microfono  
   - Carica file `.m4a` su Amazon S3 via Amplify  
 
+- **Comunicazione** : una nota importante da fare, sebbene siamo ancora nella sezione "Introduzione", riguarda le metodologie di comunicazione utilizzate.
+  * l'applicazione Android e il microcontrollore ESP32 non comunicano mai direttamente, ma lo fanno attraverso la rete.
+  * La comunicazione con i servizi web utilizzati è gestita in maniera sicura e flessibile grazie ad alcuni protocolli:
+    * di comunicazione : MQTT
+    * di sicurezza: TLS
+
+
+  >   **Nota**: Nella sezione "Architettura" si inizierà a fare riferimento ad alcuni di questi concetti. Il lettore deve però attendere il sotto-paragrafo dedicato al cloud per comprendere appieno di cosa stiamo parlando.
+  
+
 - **Amazon S3**  
   - Due bucket separati:  
     1. **Input** per gli audio `.m4a`  
