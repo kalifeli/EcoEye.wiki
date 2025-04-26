@@ -364,7 +364,7 @@ Occorre configurare dei certificati, affinché sia il client che il server possa
   net.setPrivateKey(AWS_CERT_PRIVATE);
 ```
 
-#### Connessione al broker MQTT
+#### Connessione al broker MQTT di AWS IoT Core
 
 Dopo aver configurato la sicurezza, il dispositivo:
 
@@ -409,6 +409,82 @@ void messageHandler(char* topic, byte* payload, unsigned int length) {
 }
 ```
 
+## 3. AWS Cloud
+
+Questa sezione descrive i servizi AWS utilizzati nel progetto, il processo di configurazione e il modo in cui sono stati integrati per raggiungere gli obiettivi prefissati.
+
+Oltre a fornire una breve spiegazione di come sono stati utilizzati i servizi AWS, nei prossimi paragrafi verranno descritti i permessi e le regole associate ad ogni componente.
+Una regola permette di definire le azioni che possono essere compiute su una specifica risorsa.
+Ogni risorsa in AWS viene identificata univocamente da un "arn" (Amazon Resource Name).
+### 3.1 AWS Iot Core
+
+### 3.2 AWS S3
+E' arrivato il momento di definire due bucket S3 con ruoli distinti, utilizzati per gestire il flusso dei dati relativi alla trascrizione audio. S3 è un servizio di archiviazione oggetti che offre scalabilità, disponibilità dei dati, sicurezza che ho utilizzato per immagazzinare i file audio prodotti da `MediaRecorder` e le successive trascrizioni del parlato.
+
+| Nome                  | Ruolo                                                    |
+|---------------------- |----------------------------------------------------------|
+| ecoeye-input-bucket   | Contiene i file audio `.m4a` che devono essere trascritti| 
+| ecoeye-output-bucket  | Contiene I file JSON che contengono la trascrizione.     |
+
+
+#### Bucket di input
+Questo bucket ospita i file audio in formato `.m4a`.
+Questi file rappresentano le sorgenti da utilizzare come input per i processi di trascrizione automatica avviati tramite Amazon Transcribe.
+
+* I file vengono caricati automaticamente nel bucket una volta he lente ha interrotto la registrazione del parlato nell'app Android.
+* Amazon Transcribe accede a questi file per avviare il processo di trascrizione.
+
+```json
+{
+  "Effect": "Allow",
+  "Action": [
+    "s3:ListBucket",
+    "s3:GetObject"
+  ],
+  "Resource": [
+    "arn:aws:s3:::ecoeye-input-bucket",
+    "arn:aws:s3:::ecoeye-input-bucket/*"
+  ]
+}
+```
+In particolare:
+* **ListBucket**: permette di elencare il contenuto del bucket.
+* **GetObject**: consente di leggere i file audio presenti.
+
+#### Bucket di output
+
+Questo bucket raccoglie i risultati della trascrizione generati da Amazon Transcribe.
+Ogni file JSON contiene la trascrizione del parlato rilevato nel file audio di origine, strutturato con campi specifici come "transcription", che contiene il testo convertito.
+
+```json
+{
+  "Effect": "Allow",
+  "Action": [
+    "s3:GetObject"
+  ],
+  "Resource": "arn:aws:s3:::ecoeye-transcription-output/*"
+},
+{
+   "Sid": "OutputBucketWriteObjects
+   "Effect": "Allow",
+   "Action": [
+     "s3:PutObject"
+   ],
+    "Resource": [
+      "arn:aws:s3:::ecoeye-transcription-output/*"
+   ]
+}
+```
+* s3:PutObject: permesso necessario per poter introdurre un nuovo oggetto, nel mio caso la trascrizione prodotta da Amazon Trascribe.
+* s3:GetObject: permesso necessario per poter scaricare o utilizzare un oggetto presente nel bucket. In particolare è stato fondamentale in una lambda per estrarre il testo trascritto da un campo del file json. Infatti l'unica informazione a noi necessaria è proprio questa.
+
+#### Amazon Trascribe
+
+Amazon Transcribe è il servizio AWS che consente di trasformare registrazioni audio in testo scritto in modo automatico.
+
+* il "job" viene avviato utilizzando l'API `StartTranscriptionJob`
+* Viene specificato come input un file .m4a nel bucket `ecoeye-input-bucket`.
+* Viene specificato il bucket di destinazione `eocene-output-bucket`
 
 
 
