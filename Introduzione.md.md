@@ -14,7 +14,7 @@ EcoEye è un prototipo che combina mobile, IoT e Cloud:
 
 - **Comunicazione** : una nota importante da fare, sebbene siamo ancora nella sezione "Introduzione", riguarda le metodologie di comunicazione utilizzate.
   * l'applicazione Android e il microcontrollore ESP32 non comunicano mai direttamente, ma lo fanno attraverso la rete.
-  * La comunicazione con i servizi web utilizzati è gestita in maniera sicura e flessibile grazie ad alcuni protocolli:
+  * La comunicazione con i servizi web utilizzati, è gestita in maniera sicura e flessibile grazie ad alcuni protocolli:
     * di comunicazione : MQTT
     * di sicurezza: TLS
 
