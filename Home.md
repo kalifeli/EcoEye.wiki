@@ -10,7 +10,7 @@ EcoEye è un sistema innovativo progettato per facilitare la comunicazione con p
 
 ## Obiettivi
 
-Propongo in maniera estremamente sintetica gli obiettivi del progetto. Nei prossimi paragrafi verrà sviluppato ogni obiettivo nel dettaglio, dando la possibilità al lettore di comprendere appieno il processo di sviluppo del progetto.
+Propongo in maniera estremamente sintetica gli obiettivi del progetto. Nei prossimi paragrafi verrà sviluppato ogni obiettivo nel dettaglio, dando la possibilità al lettore di comprendere appieno il processo di sviluppo di questo prototipo.
 
 * **Applicazione Android**: creazione di un'app Android che collabori con il microcontrollore ESP32.
 * **Ricezione e trascrizione del parlato**: registrare il parlato e trascriverlo in testo sfruttando il servizio Amazon Transcribe.
