@@ -1,9 +1,8 @@
 # Architettura 
 
 In questa sezione vengono descritti in dettaglio i componenti hardware e software impiegati nel progetto, illustrandone il funzionamento e le modalità di interazione. Per ciascun componente sono fornite spiegazioni tecniche e porzioni di codice, utili a comprendere le funzionalità e le modalità di configurazione.
-![Screenshot 2025-04-16 alle 11 41 37](https://github.com/user-attachments/assets/a5c77bc9-cb80-478a-8cbd-2ac6700e3eac)
 
-Il codice è stato suddiviso in maniera modulare per garantire flessibilità e leggibilità.
+> Il codice è stato suddiviso in maniera modulare per garantire flessibilità e leggibilità.
 
 ## Panoramica dei componenti
 
@@ -227,10 +226,12 @@ Di seguito riporterò la spiegazione relativa a quelle funzionalità che non son
    }
    ```
 
+## Modulo ESP32-WROOM-32 (WiFi + OLED)
 
-## 2. Display OLED 0.96'
+### 2. Display OLED 0.96'
+<img src="https://github.com/user-attachments/assets/a5c77bc9-cb80-478a-8cbd-2ac6700e3eac" width="400" height="300">
 
-### 2.1 Introduzione 
+#### 2.1 Introduzione 
 
 Il display OLED viene utilizzato per visualizzare all'utente finale il risultato della trascrizione. Per poter interagire con il display viene utilizzata l'interfaccia I2C. L'I2C è un bus sincrono seriale master-slave a due fili pensato per collegare dispositivi a corto raggio.
 Abbiamo quindi bisogno di solamente due linee di comunicazione:
@@ -241,7 +242,7 @@ L'I2C lavora secondo la logica master-slave: il microcontrollore funge da master
 
 Il funzionamento e l'interazione tra il display e altri moduli è permessa grazie all'utilizzo di un controller, l'SSD1306, il quale gestisce l'interfaccia di comunicazione I2C e la trasformazione dei dati in segnali elettrici per accendere i pixel del display.
 
-### 1.2 Funzionamento 
+#### 2.2 Funzionamento 
 
 Per prima cosa occorre effettuare il collegamento fisico tra il display e il microcontrollore:
 ![Screenshot 2025-04-16 alle 11 40 52](https://github.com/user-attachments/assets/6484dc3a-1e19-47c2-b318-d67074a187b3)
@@ -250,8 +251,6 @@ Ecco i passaggi fondamentali che ho utilizzato per interfacciarmi con il display
 1. Inizializzazione del bus I2C
 2. Invio di comandi di setup: invio di byte speciali che dicono al controller come comportarsi. (es. accendi il display, imposta il cotrasto)
 3. Scrittura dei dati.
-
-#### 1.2.1 Collegamenti Software
 
 E' necessario recarsi su Arduino IDE e installare alcune librerie necessarie per comunicare con tale modulo. Nel particolare ci occorrono:
 - ```Adafruit_GFX.h ```e```Adafruit_SSD1306.h```: per effettuare operazioni sul display.
@@ -267,7 +266,7 @@ Il seguente snippet di codice mostra l'inizializzazione del display e una funzio
 
 Ho introdotto la funzionalità di scorrimento orizzontale del testo nel caso in cui il messaggio da visualizzare sia troppo lungo.
 
-```c
+```cpp
 Adafruit_SSD1306 display(SCREEN_WIDTH,SCREEN_HEIGHT, &Wire, OLED_RESET);
 
 void setupDisplay() {
@@ -316,3 +315,89 @@ void updateDisplay(const char* message) {
     delay(delayMs);
   }
 }
+```
+
+### 2.2 Connessione ai servizi
+
+In questa sezione descriviamo le funzionalità implementate per permettere al dispositivo ESP32 di stabilire una connessione sicura a Internet tramite WiFi e successivamente connettersi al servizio AWS IoT Core. Questi passaggi sono fondamentali per abilitare la comunicazione tra il dispositivo e il cloud, permettendo così la pubblicazione e la ricezione di messaggi IoT.
+
+La procedura di connessione è divisa in tre fasi principali:
+* Connessione alla rete WiFi
+* Configurazione della sicurezza con certificati TLS
+* Connessione al broker MQTT di AWS IoT Core
+
+#### Connessione alla rete WiFi
+
+Per poter accedere a servizi web, la prima cosa da fare è connettere l'ESP32 alla rete WiFi
+Utilizzeremo la libreria `#include <WiFi.h>` che ci permette di:
+* Gestire la modalità operativa del microcontrollore (WiFi.mode(WIFI_STA)). In questa modalità, il dispositivo di comporta come un client che si collega ad un Access Point esistente nel network. 
+* Disconnettere eventuali connessione WiFi residue (`WiFi.disconnect()`)
+* Avviare la connessione a una rete WiFi specifica utilizzando le credenziali definite (`WiFi.begin(WIFI_SSID, WIFI_PASSWORD)`).
+
+La funzione `WiFi.status()` è utile per monitorare lo stato della connessione. Sfruttare questo metodo insieme ad un costrutto while ci permette di attendere quei secondi necessari per stabilire una connessione.
+
+```cpp
+  while(WiFi.status() != WL_CONNECTED) {
+    Serial.print(".");
+    delay(500);
+    yield();
+  } 
+```
+
+* Il codice attende (while(WiFi.status() != WL_CONNECTED)) che il modulo WiFi si colleghi alla rete, stampando progressivamente dei punti per indicare l'attesa.
+
+Viene utilizzata la funzione `yield()` per evitare che l'ESP32 venga resettato durante l'attesa prolungata.
+
+Una volta stabilita la connessione, viene stampato un messaggio di conferma sulla console seriale.
+
+#### Configurazione della sicurezza con certificati TLS
+Dopo aver stabilito la connessione WiFi, il dispositivo deve garantire una comunicazione sicura con il server AWS IoT. Per tale scopo è stato utilizzato il protocollo TLS.
+
+Occorre configurare dei certificati, affinché sia il client che il server possano dimostrare la loro identità.:
+* CA Certificate (`net.setCACert(AWS_CERT_CA)`): serve per verificare l'identita del server con cui vogliamo comunicare.
+* Client Certificate (net.setCertificate(AWS_CERT_CRT)): È il certificato che identifica il dispositivo ESP32 verso il server AWS IoT.
+* Private Key (net.setPrivateKey(AWS_CERT_PRIVATE)): È la chiave privata associata al certificato del dispositivo, necessaria per stabilire una connessione sicura e autenticata.
+
+```cpp
+  net.setCACert(AWS_CERT_CA);
+  net.setCertificate(AWS_CERT_CRT);
+  net.setPrivateKey(AWS_CERT_PRIVATE);
+```
+
+#### Connessione al broker MQTT
+
+Dopo aver configurato la sicurezza, il dispositivo:
+
+* Imposta il server MQTT, specificando l'endpoint e la porta : `client.setServer(AWS_IOT_ENDPOINT, 8883);`
+* Imposta il gestore dei messaggi: `client.setCallback(messageHandler);`
+* Inizia il tentativo di handshake con il server
+* Monitora e attende lo stabilimento della connessione con il server sfruttando un meccanismo con timeout basato su tentativi. Se dopo 10 tentativi di connessione, il dispositivo non risulta connesso, stampa un messaggio di avviso sul monitor seriale e termina l'esecuzione della procedura.
+
+```cpp
+unsigned int tentativi = 0;
+  while (!client.connect(THINGNAME) && tentativi < 10) {
+    Serial.print(".");
+    tentativi++;
+    delay(200);
+    client.loop();  
+    yield();
+  }
+
+  if(!client.connected()){
+    Serial.println("Impossibile connettersi ad AWS IoT!");
+    return;
+  }
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
