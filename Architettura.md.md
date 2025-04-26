@@ -25,7 +25,7 @@ EcoEye Glasses si interfaccia con un'applicazione Android che consente di:
 * Salvare il file audio in formato `.m4a` nello storage privato dello smartphone
 * Interfacciarsi con il servizio S3
 * usufruire di messaggi pre-composti per una comunicazione veloce e semplice
-* comunicare utilizzando il protocollo di comunicazione MQTT
+* comunicare utilizzando il protocollo MQTT
 
 ### 1.2 Architettura a Blocchi
 
@@ -45,7 +45,7 @@ La **Home** rappresenta l'unica schermata dell'applicazione e incapsula:
   * con un solo click sul bottone si _inizia la registrazione_
   * con un ulteriore click si _interrompe_ il processo di _registrazione_
 
-Una griglia a due colonne introduce all'utente la sezione **Messaggi Rapidi**. Tale porzione di UI mette a disposizione dell'utente dei messaggi rapidi utili all'utente per _velocizzare_, nei casi più semplici, la _comunicazione_. L'interfaccia può essere scrollata grazie alla funzione `LazyVerticalGrid`, permettendo all'utente di selezionare _risposte immediate_ o _domande_ da porre alla persona non udente.
+Una griglia a due colonne introduce all'utente la sezione **Messaggi Rapidi**. Tale porzione di UI mette a disposizione uno strumento utile all'utente per _velocizzare_ la _comunicazione_. L'interfaccia può essere scrollata grazie alla funzione `LazyVerticalGrid`, permettendo all'utente di selezionare _risposte immediate_ o _domande_ da porre alla persona non udente.
 
 #### Logica di registrazione
 
@@ -144,7 +144,7 @@ Osserviamo ora nel dettaglio le funzionalità offerte dalla classe `AudioRecorde
   **Amplify CLI** è un interfaccia a linea di comando, messa a disposizione da Amplify, utile per:
    * inizializzare il progetto (`amplify init`),
    * configurare il progetto (`amplify configure`),
-   * aggiungere delle funzionalità: autenticazione (`amplify and auth`) e lo storage (`amplify and storage`).
+   * aggiungere delle funzionalità: autenticazione (`amplify and auth`) e lo storage (`amplify add storage`).
 
 > il servizio CLI “costruisce” e “mantiene” l' infrastruttura _serverless_ in AWS.
 
