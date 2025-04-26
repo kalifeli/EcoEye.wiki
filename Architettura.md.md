@@ -226,12 +226,12 @@ Di seguito riporterò la spiegazione relativa a quelle funzionalità che non son
    }
    ```
 
-## Modulo ESP32-WROOM-32 (WiFi + OLED)
+## 2. Modulo ESP32-WROOM-32 (WiFi + OLED)
 
-### 2. Display OLED 0.96'
+### 2.1 Display OLED 0.96'
 <img src="https://github.com/user-attachments/assets/a5c77bc9-cb80-478a-8cbd-2ac6700e3eac" width="400" height="300">
 
-#### 2.1 Introduzione 
+#### 2.1.1 Introduzione 
 
 Il display OLED viene utilizzato per visualizzare all'utente finale il risultato della trascrizione. Per poter interagire con il display viene utilizzata l'interfaccia I2C. L'I2C è un bus sincrono seriale master-slave a due fili pensato per collegare dispositivi a corto raggio.
 Abbiamo quindi bisogno di solamente due linee di comunicazione:
@@ -242,7 +242,7 @@ L'I2C lavora secondo la logica master-slave: il microcontrollore funge da master
 
 Il funzionamento e l'interazione tra il display e altri moduli è permessa grazie all'utilizzo di un controller, l'SSD1306, il quale gestisce l'interfaccia di comunicazione I2C e la trasformazione dei dati in segnali elettrici per accendere i pixel del display.
 
-#### 2.2 Funzionamento 
+#### 2.1.2 Funzionamento 
 
 Per prima cosa occorre effettuare il collegamento fisico tra il display e il microcontrollore:
 ![Screenshot 2025-04-16 alle 11 40 52](https://github.com/user-attachments/assets/6484dc3a-1e19-47c2-b318-d67074a187b3)
@@ -326,7 +326,7 @@ La procedura di connessione è divisa in tre fasi principali:
 * Configurazione della sicurezza con certificati TLS
 * Connessione al broker MQTT di AWS IoT Core
 
-#### Connessione alla rete WiFi
+#### 2.2.1 Connessione alla rete WiFi
 
 Per poter accedere a servizi web, la prima cosa da fare è connettere l'ESP32 alla rete WiFi
 Utilizzeremo la libreria `#include <WiFi.h>` che ci permette di:
@@ -388,7 +388,26 @@ unsigned int tentativi = 0;
     return;
   }
 ```
+Se invece la connessione riesce, il dispositivo si sottoscrive ad un topic MQTT (`client.subscribe(AWS_IOT_SUBSCRIBE_TOPIC);`)
 
+La gestione dei messaggi che il dispositivo osserva sul topic sottoscritto, è affidata alla funzione `messageHandler()` progettata per:
+* ricevere il top del messaggio
+* ricevere il contenuto del messaggio (payload)
+* interpretare il payaload come JSON
+* estrarre l'informazione desiderata dal JSON
+* Aggiornare il display con il contenuto della trascrizione
+
+```cpp
+void messageHandler(char* topic, byte* payload, unsigned int length) {
+  Serial.print("incoming: ");
+  Serial.println(topic);
+
+  StaticJsonDocument<200> doc;
+  deserializeJson(doc, payload, length);
+  const char* message = doc["transcription"];
+  updateDisplay(message);
+}
+```
 
 
 
