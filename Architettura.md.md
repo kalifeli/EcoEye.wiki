@@ -484,7 +484,7 @@ Ogni file JSON contiene la trascrizione del parlato rilevato nel file audio di o
 * s3:PutObject: permesso necessario per poter introdurre un nuovo oggetto, nel mio caso la trascrizione prodotta da Amazon Trascribe.
 * s3:GetObject: permesso necessario per poter scaricare o utilizzare un oggetto presente nel bucket. In particolare è stato fondamentale in una lambda per estrarre il testo trascritto da un campo del file json. Infatti l'unica informazione a noi necessaria è proprio questa.
 
-#### Amazon Trascribe
+### 3.3 Amazon Trascribe
 
 Amazon Transcribe è il servizio AWS che consente di trasformare registrazioni audio in testo scritto in modo automatico. 
 
@@ -513,9 +513,9 @@ Ma anche dei svantaggi significativi:
 * File statici obbligatori
 * meno controllo su eventi intermedi
 
-#### Amazon Lambda
+### 3.4 Amazon Lambda
 
-##### TranscribeHandler
+#### TranscribeHandler
 
 Per automatizzare il processo di avvio della trascrizione, è stata sviluppata una funzione AWS Lambda utilizzando il linguaggio Python.
 Questa funzione viene attivata automaticamente ogni volta che un nuovo file audio viene caricato nel bucket S3 di input.
@@ -580,7 +580,7 @@ Nella sezione "Configurazioni" è stato necessario impostare:
 
   > Tutte queste autorizzazioni sono state prese da _EcoEyeLambdaPolicy_ definita e vista in precedenza
 
-##### PublishHandler
+#### PublishHandler
 
 Per automatizzare il processo di estrazione e della pubblicazione su un topic MQTT del testo trascritto, è stata sviluppata una funzione AWS Lambda utilizzando il linguaggio Python.
 Questa funzione viene attivata automaticamente ogni volta che un nuovo file JSON viene caricato nel bucket S3 di output.
@@ -651,7 +651,7 @@ Nella sezione "Configurazioni" è stato necessario impostare:
   
   >  Tutte queste autorizzazioni sono state prese da _AWSLambdaBasicExecutionRole_
 
-#### AWS Cognito
+### 3.5 AWS Cognito
 
 AWS Cognito è il servizio gestito da Amazon per gestire l'autenticazione, l'autorizzazione e la gestione degli utenti in applicazioni web e mobili.
 
