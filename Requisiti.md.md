@@ -1,8 +1,8 @@
-# Requisiti
+# 2. Requisiti
 
 Questo documento elenca i requisiti funzionali e non funzionali necessari per il corretto funzionamento di EcoEye.
 
-## 1. Requisiti Funzionali
+## 2.1 Requisiti Funzionali
 
 1. **Registrazione Audio**:
    - L’app Android deve acquisire audio dal microfono in tempo reale.
@@ -31,7 +31,7 @@ Questo documento elenca i requisiti funzionali e non funzionali necessari per il
    - creazione di una sezione per inviare messaggi pre-costituiti all'esp32.
    - i messaggi vengono inviati sul topic MQTT.
 
-## 2. Requisiti non funzionali
+## 2.2 Requisiti non funzionali
 
 1. **Latenza**: garantire una latenza medio-bassa. 
 
@@ -47,10 +47,9 @@ Questo documento elenca i requisiti funzionali e non funzionali necessari per il
 5. **Usabilità**:
    - Interfaccia semplice adatta anche agli utenti meno esperti.
 
-## 3. Requisiti Hardware
+## 2.3 Requisiti Hardware
 
 - **Smartphone Android**:
-  - OS 12+
   - microfono integrato
 
 - **Modulo ESP32-WROOM-32**
@@ -60,15 +59,15 @@ Questo documento elenca i requisiti funzionali e non funzionali necessari per il
 
 - **Alimentazione**
 
-## 4. Requisiti Hardware
+## 2.4 Requisiti Software
 
-**4.1 Android**:
+** 2.4.1 Android**:
  - Linguaggio: Kotlin
  - UI: Jetpack Compose
  - SDK: Amplify Android, AWS IoT Android SDK
  - Plugin: Amplify CLI
 
-**4.2 Cloud**:
+** 2.4.2 Cloud**:
  - Amazon IoT Core
  - Amazon S3 Bucket
  - AWS Lambda
@@ -77,7 +76,7 @@ Questo documento elenca i requisiti funzionali e non funzionali necessari per il
  - Amazon Cognito
  - Amazon IAM
 
-**4.3 ESP32**:
+** 2.4.3 ESP32**:
  - Framework: Arduino IDE
  - Librerie:
    - `Wire.h`
@@ -87,7 +86,7 @@ Questo documento elenca i requisiti funzionali e non funzionali necessari per il
    - `PubSubClient.h`
    - `ArduinoJson.h`
 
-## 5. Vincoli e Dipendenze
+## 2.5. Vincoli e Dipendenze
 
 - Connessione a Internet stabile
 - Tempo massimo di registrazione: 4 minuti
