@@ -18,13 +18,12 @@ Propongo in maniera estremamente sintetica gli obiettivi del progetto. Nei pross
 
 ## Struttura della documentazione
 
-- [Introduzione e Panoramica](Introduzione.md)
-- [Requisiti e Specifiche](Requisiti.md)
-- [Architettura di Sistema](Architettura.md)
-- [Testing e Debug](Testing.md)
-- [Conclusioni e Sviluppi Futuri](Conclusioni.md)
-- [Riferimenti e Risorse](Riferimenti.md)
-- [Materiale approfondito](Approfondimenti.md)
+- [1. Introduzione e Panoramica](Introduzione.md)
+- [2. Requisiti e Specifiche](Requisiti.md)
+- [3. Architettura di Sistema](Architettura.md)
+- [4. Testing e Debug](Testing.md)
+- [5. Conclusioni e Sviluppi Futuri](Conclusioni.md)
+- [6. Riferimenti e Risorse](Riferimenti.md)
 
 ## Architettura
 ![Diagramma di Architettura drawio-2](https://github.com/user-attachments/assets/777a9d5b-68aa-4882-967d-cd37048fe3f3)
