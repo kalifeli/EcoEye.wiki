@@ -265,7 +265,7 @@ Per inizializzare il display occorre prima creare un oggetto della classe `Adafr
 
 La libreria `Adafruit_SSD1306.h` mette a disposizione funzioni per gestire la visualizzazione del testo sul display.
 
-Il seguente snippet di codice mostra l'inizializzazione del display e una funzione per aggiornare il contenuto visualizzatile.
+Il seguente snippet di codice mostra l'inizializzazione del display e una funzione per aggiornare il contenuto visualizzabile.
 
 Ho introdotto la funzionalità di scorrimento orizzontale del testo nel caso in cui il messaggio da visualizzare sia troppo lungo.
 
