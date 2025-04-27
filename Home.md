@@ -21,7 +21,6 @@ Propongo in maniera estremamente sintetica gli obiettivi del progetto. Nei pross
 - [Introduzione e Panoramica](Introduzione.md)
 - [Requisiti e Specifiche](Requisiti.md)
 - [Architettura di Sistema](Architettura.md)
-- [Implementazione](Implementazione.md)
 - [Testing e Debug](Testing.md)
 - [Conclusioni e Sviluppi Futuri](Conclusioni.md)
 - [Riferimenti e Risorse](Riferimenti.md)
