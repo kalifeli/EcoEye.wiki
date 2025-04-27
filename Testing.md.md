@@ -22,7 +22,7 @@ Sono state tracciate le informazioni relative:
 * lo stato della connessione con il broker MQTT
 * il ricevimento del testo trascritto sul topic MQTT sottoscritto
 
-## Lato Cloud AWS
+## 4.3 Lato Cloud AWS
 
 Per il monitoraggio delle operazioni cloud sono stati utilizzati:
 * AWS IoT Core (Sezezione Test MQTT): 
@@ -31,7 +31,7 @@ Per il monitoraggio delle operazioni cloud sono stati utilizzati:
   * Il progresso e lo stato dei Transcription Job di Amazon Transcribe.
   * L’esecuzione dettagliata della funzione Lambda (eventuali errori, output dei log, stato dell'elaborazione).
 
-## 4.3 Errori Comuni Riscontrati
+## 4.4 Errori Comuni Riscontrati
 
 | Errore | Contesto | Causa |
 |--------|----------|-------|
