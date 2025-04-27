@@ -651,4 +651,19 @@ Nella sezione "Configurazioni" è stato necessario impostare:
   
   >  Tutte queste autorizzazioni sono state prese da _AWSLambdaBasicExecutionRole_
 
+#### AWS Cognito
+
+AWS Cognito è il servizio gestito da Amazon per gestire l'autenticazione, l'autorizzazione e la gestione degli utenti in applicazioni web e mobili.
+
+In questo progetto, Cognito è stato utilizzato per:
+
+Garantire che solo dispositivi o utenti autorizzati potessero accedere ai servizi AWS (ad esempio, connettersi ad AWS IoT o avviare una Lambda).
+Ottenere credenziali AWS temporanee sicure senza esporre chiavi sensibili nell'applicazione.
+
+È stato configurato un Identity Pool per ottenere credenziali temporanee AWS.
+Il dispositivo richiede in modo diretto a Cognito delle credenziali temporanee.
+Queste credenziali sono poi usate per:
+* Connettersi ad AWS IoT Core.
+* Accedere a S3 (per caricare o scaricare file).
+* Interagire con altri servizi protetti AWS.
 
