@@ -423,6 +423,11 @@ Una regola permette di definire le azioni che possono essere compiute su una spe
 Ogni risorsa in AWS viene identificata univocamente da un "arn" (Amazon Resource Name).
 
 ### 3.1 AWS Iot Core
+AWS IoT Core è il servizio AWS che consente ai dispositivi connessi di comunicare in modo sicuro e affidabile con il cloud.
+
+* È stato creato un "Thing" che rappresenta logicamente il dispositivo ESP32 nel cloud AWS.
+* Sono stati generati certificati client e chiavi private.
+* Sono state configurate le policy IoT che autorizzano il dispositivo a pubblicare e sottoscrivere topic MQTT specifici.
 
 ### 3.2 AWS S3
 S3 è un servizio di archiviazione oggetti che offre scalabilità, disponibilità dei dati e  sicurezza, che ho utilizzato per immagazzinare i file audio prodotti da `MediaRecorder` e le successive trascrizioni del parlato. Per separare le responsabilità e garantire modularità ho creato due bucket distinti:
