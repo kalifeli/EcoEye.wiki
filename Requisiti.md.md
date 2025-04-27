@@ -89,6 +89,5 @@ Questo documento elenca i requisiti funzionali e non funzionali necessari per il
 ## 2.5. Vincoli e Dipendenze
 
 - Connessione a Internet stabile
-- Tempo massimo di registrazione: 4 minuti
 
    
