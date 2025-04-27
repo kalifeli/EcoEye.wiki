@@ -100,7 +100,7 @@ Osserviamo ora nel dettaglio le funzionalità offerte dalla classe `AudioRecorde
 * `stopRecording()`: Termina la registrazione audio e avvia l'upload del file su S3.
    * Ferma(`stop()`) e rilascia il MediaRecorder (`release()`)
    * Verifica che il file sia stato inizializzato
-   * Chiama uploadFile() per inviare il file al bucket S3
+   * Chiama `uploadFile()` per inviare il file al bucket S3
      ```kotlin
      fun stopRecording(){
         // Ferma e rilascia il recorder, se esiste
