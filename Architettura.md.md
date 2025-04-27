@@ -471,7 +471,7 @@ Ogni file JSON contiene la trascrizione del parlato rilevato nel file audio di o
   "Resource": "arn:aws:s3:::ecoeye-transcription-output/*"
 },
 {
-   "Sid": "OutputBucketWriteObjects
+   "Sid": "OutputBucketWriteObjects"
    "Effect": "Allow",
    "Action": [
      "s3:PutObject"
@@ -491,12 +491,12 @@ Amazon Transcribe è il servizio AWS che consente di trasformare registrazioni a
 Amazon Transcribe offre diversi modi per convertire file audio in testo.
 Il Transcription Job è una modalità in cui l'utente invia un file audio statico (tipicamente su un bucket S3) e avvia un "lavoro di trascrizione" che AWS processa asincronamente.
 
-* Configurazione e avvio:
+* **Configurazione e avvio**:
   * il "job" viene avviato utilizzando l'API `StartTranscriptionJob`
   * Viene specificato come input un file .m4a nel bucket `ecoeye-input-bucket`.
   * Viene specificato il bucket di destinazione `eocene-output-bucket`
-* Elaborazione: AWS mette prima in cosa e poi elabora il file
-* Output: alla fine del processo di trascrizione salva il file json nel bucket di output.
+* **Elaborazione**: AWS mette prima in cosa e poi elabora il file
+* **Output**: alla fine del processo di trascrizione salva il file json nel bucket di output.
 
 Il file JSON contiene:
 1. La trascrizione del parlato
@@ -509,14 +509,146 @@ Ci sono vantaggi nell'utilizzo di questa modalità di trascrizione:
 
 Ma anche dei svantaggi significativi:
 * latenza
-* limite nella ridotta dei file
+* limite nella dimensione dei file
 * File statici obbligatori
 * meno controllo su eventi intermedi
 
+#### Amazon Lambda
 
+##### TranscribeHandler
 
+Per automatizzare il processo di avvio della trascrizione, è stata sviluppata una funzione AWS Lambda utilizzando il linguaggio Python.
+Questa funzione viene attivata automaticamente ogni volta che un nuovo file audio viene caricato nel bucket S3 di input.
 
+La funzione Lambda è responsabile di:
+* Ricevere l'evento di creazione oggetto su S3.
+* Avviare un Transcription Job utilizzando Amazon Transcribe.
+* Specificare il file di input e il bucket di output per salvare il risultato della trascrizione.
 
+```python
+import json 
+import boto3 #libreria per interagire con diversi servizi tra cui AWS
+import uuid #libreria per la generazione di un codice univoco
 
+def lambda_handler(event, context):
+    
+    # Estrai il nome del bucket e il nome del file dall'evento S3
+    try:
+        bucket = event['Records'][0]['s3']['bucket']['name']
+        key = event['Records'][0]['s3']['object']['key']
+    except Exception as e:
+        print("Errore nell'estrazione dei dati S3: ", e)
+        return {"statusCode": 400, "body": "Evento malformato"}
+    
+    # l'URI del file in S3 che specifica la sua posizione
+    media_file_uri = f's3://{bucket}/{key}'
+    print("Media file URI:", media_file_uri)
+    
+    # Configurazione del client Transcribe
+    transcribe = boto3.client('transcribe')
+    
+    # Genera un nome univoco per il job di trascrizione
+    job_name = "TranscriptionJob-" + str(uuid.uuid4())
+    
+    try:
+        response = transcribe.start_transcription_job(
+            TranscriptionJobName=job_name,
+            Media={'MediaFileUri': media_file_uri},
+            MediaFormat='m4a', 
+            LanguageCode='it-IT',
+            OutputBucketName='ecoeye-transcription-output'  # Utilizzo due bucket: qui introduco il nome del bucket di output creato
+        )
+        print("Transcription job started:", job_name)
+    except Exception as e:
+        print("Errore nell'avviare il job di trascrizione:", e)
+        return {"statusCode": 500, "body": json.dumps("Errore nella trascrizione")}
+    
+    return {
+        'statusCode': 200,
+        'body': json.dumps('Job di trascrizione avviato con successo: ' + job_name)
+    }
+```
+
+Nella sezione "Configurazioni" è stato necessario impostare:
+* **Trigger**: alla creazione di un nuovo oggetto nel bucket di input viene avvia la funzione lambda
+* Definizione delle **autorizzazioni** sulle risorse:
+  | Risorsa            | Operazioni                                |
+  |--------------------|-------------------------------------------|
+  |ecoeye-input-bucket | ListBucket, ListBucket                    |
+  |ecoeye-output-bucket| PutObject                                 |
+  |tutte le risorse    | StartTranscriptionJob, GetTranscriptionJob,CreateLogGroup, CreateLogStream , PutLogEvents| 
+
+  > Tutte queste autorizzazioni sono state prese da _EcoEyeLambdaPolicy_ definita e vista in precedenza
+
+##### PublishHandler
+
+Per automatizzare il processo di estrazione e della pubblicazione su un topic MQTT del testo trascritto, è stata sviluppata una funzione AWS Lambda utilizzando il linguaggio Python.
+Questa funzione viene attivata automaticamente ogni volta che un nuovo file JSON viene caricato nel bucket S3 di output.
+
+```python
+import json
+import boto3
+ 
+def lambda_handler(event, context):
+    bucket_out = event['Records'][0]['s3']['bucket']['name']
+    key_out = event['Records'][0]['s3']['object']['key']
+
+    # Creazione di un client S3
+    s3 = boto3.resource('s3') 
+
+    #Lettura del file JSON
+    try:
+        object = s3.Object(bucket_out, key_out) # rappresenta un ogggetto Amazon Simple Storage Service (S3)
+        body = object.get()['Body'].read().decode('utf-8')
+        data = json.loads(body)
+        print(data)
+    except Exception as e:
+        print("Errore nella lettura del file da S3. Errore:", e)
+        return {
+            'statusCode': 500,
+            'body': json.dumps('Errore nella lettura del file da S3')
+        }
+
+    #Estrazione del testo trascritto
+    try:
+        trascrizione = data['results']['transcripts'][0]['transcript']
+    except Exception as e:
+        print("Errore nell'estrazione del testo trascritto. Errore:", e)
+        return {
+            'statusCode': 500,
+            'body': json.dumps('Errore nell\'estrazione del testo trascritto')
+        }
+    # Log del testo prelevato dal file
+    print("Testo trascritto:", trascrizione)
+
+    iot_data = boto3.client('iot-data', region_name='eu-central-1')
+    topic = "esp32/trascrizione/out"
+    try:
+        iot_data.publish(
+            topic=topic,
+            payload=json.dumps({"transcription": trascrizione}),
+            qos=1  #  QoS 1 garantisce che il messaggio sia consegnato almeno una volta
+        )
+        print("Messaggio pubblicato su IoT Core:", topic)
+    except Exception as e:
+        print("Errore nell'invio del messaggio su IoT Core:", e)
+        return {"statusCode": 500, "body": "Errore nell'invio del messaggio su IoT Core"}
+    
+    return {
+        'statusCode': 200,
+        'body': json.dumps("Trascrizione pubblicata con successo!")
+    }
+``` 
+
+Nella sezione "Configurazioni" è stato necessario impostare:
+* **Trigger**: alla creazione di un nuovo oggetto nel bucket di output viene avvia la funzione lambda
+* Definizione delle **autorizzazioni** sulle risorse:
+  | Risorsa            | Operazioni                                |
+  |--------------------|-------------------------------------------|
+  |ecoeye-output-bucket| GetObject                                 |
+  |topic MQTT di output| iot:Publish| 
+  |Cloud Watch|logs:CreateLogGroup,  logs:CreateLogStream, logs:PutLogEvents|
+  
+  >  Tutte queste autorizzazioni sono state prese da _AWSLambdaBasicExecutionRole_
 
 
