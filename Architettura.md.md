@@ -1,10 +1,10 @@
-# Architettura 
+# 3. Architettura 
 
 In questa sezione vengono descritti in dettaglio i componenti hardware e software impiegati nel progetto, illustrandone il funzionamento e le modalità di interazione. Per ciascun componente sono fornite spiegazioni tecniche e porzioni di codice, utili a comprendere le funzionalità e le modalità di configurazione.
 
 > Il codice è stato suddiviso in maniera modulare per garantire flessibilità e leggibilità.
 
-## Panoramica dei componenti
+## 3.1 Panoramica dei componenti
 
 ![77408F68-7688-4CFA-898E-869F3950C40A_1_201_a](https://github.com/user-attachments/assets/6a3d3f96-0a1f-4fb7-8707-748b1ce88dd3)
 
@@ -17,9 +17,9 @@ In questa sezione vengono descritti in dettaglio i componenti hardware e softwar
    - Amazon Transcribe
    - AWS IAM
 
-## 1. App Android
+## 3.2 App Android
 
-### 1.1 Introduzione
+### 3.2.1 Introduzione
 
 EcoEye Glasses si interfaccia con un'applicazione Android che consente di:
 * Registrare flussi audio dal microfono
@@ -28,7 +28,7 @@ EcoEye Glasses si interfaccia con un'applicazione Android che consente di:
 * usufruire di messaggi pre-composti per una comunicazione veloce e semplice
 * comunicare utilizzando il protocollo MQTT
 
-### 1.2 Architettura a Blocchi
+### 3.2.2 Architettura a Blocchi
 
 1. **UI(Jetpack Compose)**
  * Schermata Home (`Home Screen`)
@@ -228,13 +228,13 @@ Di seguito riporterò la spiegazione relativa a quelle funzionalità che non son
    }
    ```
 
-## 2. Modulo ESP32-WROOM-32 (WiFi + OLED)
+## 3.3 Modulo ESP32-WROOM-32 (WiFi + OLED)
 
-### 2.1 Display OLED 0.96'
+### 3.3.1 Display OLED 0.96'
 
 <img src="https://github.com/user-attachments/assets/a5c77bc9-cb80-478a-8cbd-2ac6700e3eac" width="400" height="300">
 
-#### 2.1.1 Introduzione 
+#### Introduzione 
 
 Il display OLED viene utilizzato per visualizzare all'utente finale il risultato della trascrizione. Per poter interagire con il display viene utilizzata l'interfaccia I2C. L'I2C è un bus sincrono seriale master-slave a due fili pensato per collegare dispositivi a corto raggio.
 Abbiamo quindi bisogno di solamente due linee di comunicazione:
@@ -245,7 +245,7 @@ L'I2C lavora secondo la logica master-slave: il microcontrollore funge da master
 
 Il funzionamento e l'interazione tra il display e altri moduli è permessa grazie all'utilizzo di un controller, l'SSD1306, il quale gestisce l'interfaccia di comunicazione I2C e la trasformazione dei dati in segnali elettrici per accendere i pixel del display.
 
-#### 2.1.2 Funzionamento 
+#### Funzionamento 
 
 Per prima cosa occorre effettuare il collegamento fisico tra il display e il microcontrollore:
 ![Screenshot 2025-04-16 alle 11 40 52](https://github.com/user-attachments/assets/6484dc3a-1e19-47c2-b318-d67074a187b3)
@@ -320,7 +320,7 @@ void updateDisplay(const char* message) {
 }
 ```
 
-### 2.2 Connessione ai servizi
+### 3.3.2 Connessione ai servizi
 
 In questa sezione descriviamo le funzionalità implementate per permettere al dispositivo ESP32 di stabilire una connessione sicura a Internet tramite WiFi e successivamente connettersi al servizio AWS IoT Core. Questi passaggi sono fondamentali per abilitare la comunicazione tra il dispositivo e il cloud, permettendo così la pubblicazione e la ricezione di messaggi IoT.
 
@@ -329,7 +329,7 @@ La procedura di connessione è divisa in tre fasi principali:
 * Configurazione della sicurezza con certificati TLS
 * Connessione al broker MQTT di AWS IoT Core
 
-#### 2.2.1 Connessione alla rete WiFi
+#### Connessione alla rete WiFi
 
 Per poter accedere a servizi web, la prima cosa da fare è connettere l'ESP32 alla rete WiFi
 Utilizzeremo la libreria `#include <WiFi.h>` che ci permette di:
@@ -413,7 +413,7 @@ void messageHandler(char* topic, byte* payload, unsigned int length) {
 }
 ```
 
-## 3. AWS Cloud
+## 3.4 AWS Cloud
 
 Questa sezione descrive i servizi AWS utilizzati nel progetto, il processo di configurazione e il modo in cui sono stati integrati per raggiungere gli obiettivi prefissati.
 
@@ -422,14 +422,16 @@ Questa sezione descrive i servizi AWS utilizzati nel progetto, il processo di co
 Una regola permette di definire le azioni che possono essere compiute su una specifica risorsa.
 Ogni risorsa in AWS viene identificata univocamente da un "arn" (Amazon Resource Name).
 
-### 3.1 AWS Iot Core
+### 3.4.1 AWS Iot Core
+
 AWS IoT Core è il servizio AWS che consente ai dispositivi connessi di comunicare in modo sicuro e affidabile con il cloud.
 
 * È stato creato un "Thing" che rappresenta logicamente il dispositivo ESP32 nel cloud AWS.
 * Sono stati generati certificati client e chiavi private.
 * Sono state configurate le policy IoT che autorizzano il dispositivo a pubblicare e sottoscrivere topic MQTT specifici.
 
-### 3.2 AWS S3
+### 3.4.2 AWS S3
+
 S3 è un servizio di archiviazione oggetti che offre scalabilità, disponibilità dei dati e  sicurezza, che ho utilizzato per immagazzinare i file audio prodotti da `MediaRecorder` e le successive trascrizioni del parlato. Per separare le responsabilità e garantire modularità ho creato due bucket distinti:
 
 | Nome                  | Ruolo                                                    |
@@ -489,7 +491,7 @@ Ogni file JSON contiene la trascrizione del parlato rilevato nel file audio di o
 * s3:PutObject: permesso necessario per poter introdurre un nuovo oggetto, nel mio caso la trascrizione prodotta da Amazon Trascribe.
 * s3:GetObject: permesso necessario per poter scaricare o utilizzare un oggetto presente nel bucket. In particolare è stato fondamentale in una lambda per estrarre il testo trascritto da un campo del file json. Infatti l'unica informazione a noi necessaria è proprio questa.
 
-### 3.3 Amazon Trascribe
+### 3.4.3 Amazon Trascribe
 
 Amazon Transcribe è il servizio AWS che consente di trasformare registrazioni audio in testo scritto in modo automatico. 
 
@@ -518,7 +520,7 @@ Ma anche dei svantaggi significativi:
 * File statici obbligatori
 * meno controllo su eventi intermedi
 
-### 3.4 Amazon Lambda
+### 3.4.4 Amazon Lambda
 
 #### TranscribeHandler
 
@@ -656,7 +658,7 @@ Nella sezione "Configurazioni" è stato necessario impostare:
   
   >  Tutte queste autorizzazioni sono state prese da _AWSLambdaBasicExecutionRole_
 
-### 3.5 AWS Cognito
+### 3.4.5 AWS Cognito
 
 AWS Cognito è il servizio gestito da Amazon per gestire l'autenticazione, l'autorizzazione e la gestione degli utenti in applicazioni web e mobili.
 
