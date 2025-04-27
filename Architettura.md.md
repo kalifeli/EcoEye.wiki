@@ -6,6 +6,8 @@ In questa sezione vengono descritti in dettaglio i componenti hardware e softwar
 
 ## Panoramica dei componenti
 
+![77408F68-7688-4CFA-898E-869F3950C40A_1_201_a](https://github.com/user-attachments/assets/6a3d3f96-0a1f-4fb7-8707-748b1ce88dd3)
+
 1. **App Android** (Kotlin + Compose)
 2. **Modulo ESP32-WROOM-32** (WiFi + OLED)
 3. **AWS Cloud**:
@@ -229,6 +231,7 @@ Di seguito riporterò la spiegazione relativa a quelle funzionalità che non son
 ## 2. Modulo ESP32-WROOM-32 (WiFi + OLED)
 
 ### 2.1 Display OLED 0.96'
+
 <img src="https://github.com/user-attachments/assets/a5c77bc9-cb80-478a-8cbd-2ac6700e3eac" width="400" height="300">
 
 #### 2.1.1 Introduzione 
@@ -351,6 +354,7 @@ Viene utilizzata la funzione `yield()` per evitare che l'ESP32 venga resettato d
 Una volta stabilita la connessione, viene stampato un messaggio di conferma sulla console seriale.
 
 #### Configurazione della sicurezza con certificati TLS
+
 Dopo aver stabilito la connessione WiFi, il dispositivo deve garantire una comunicazione sicura con il server AWS IoT. Per tale scopo è stato utilizzato il protocollo TLS.
 
 Occorre configurare dei certificati, affinché sia il client che il server possano dimostrare la loro identità.:
@@ -413,13 +417,15 @@ void messageHandler(char* topic, byte* payload, unsigned int length) {
 
 Questa sezione descrive i servizi AWS utilizzati nel progetto, il processo di configurazione e il modo in cui sono stati integrati per raggiungere gli obiettivi prefissati.
 
-Oltre a fornire una breve spiegazione di come sono stati utilizzati i servizi AWS, nei prossimi paragrafi verranno descritti i permessi e le regole associate ad ogni componente.
+> **Nota**: Oltre a fornire una breve spiegazione di come sono stati utilizzati, nei prossimi paragrafi verranno descritti i permessi e le regole associate ad ogni componente.
+
 Una regola permette di definire le azioni che possono essere compiute su una specifica risorsa.
 Ogni risorsa in AWS viene identificata univocamente da un "arn" (Amazon Resource Name).
+
 ### 3.1 AWS Iot Core
 
 ### 3.2 AWS S3
-E' arrivato il momento di definire due bucket S3 con ruoli distinti, utilizzati per gestire il flusso dei dati relativi alla trascrizione audio. S3 è un servizio di archiviazione oggetti che offre scalabilità, disponibilità dei dati, sicurezza che ho utilizzato per immagazzinare i file audio prodotti da `MediaRecorder` e le successive trascrizioni del parlato.
+S3 è un servizio di archiviazione oggetti che offre scalabilità, disponibilità dei dati e  sicurezza, che ho utilizzato per immagazzinare i file audio prodotti da `MediaRecorder` e le successive trascrizioni del parlato. Per separare le responsabilità e garantire modularità ho creato due bucket distinti:
 
 | Nome                  | Ruolo                                                    |
 |---------------------- |----------------------------------------------------------|
@@ -448,8 +454,8 @@ Questi file rappresentano le sorgenti da utilizzare come input per i processi di
 }
 ```
 In particolare:
-* **ListBucket**: permette di elencare il contenuto del bucket.
-* **GetObject**: consente di leggere i file audio presenti.
+* ListBucket: permette di elencare il contenuto del bucket.
+* GetObject: consente di leggere i file audio presenti.
 
 #### Bucket di output
 
@@ -480,14 +486,32 @@ Ogni file JSON contiene la trascrizione del parlato rilevato nel file audio di o
 
 #### Amazon Trascribe
 
-Amazon Transcribe è il servizio AWS che consente di trasformare registrazioni audio in testo scritto in modo automatico.
+Amazon Transcribe è il servizio AWS che consente di trasformare registrazioni audio in testo scritto in modo automatico. 
 
-* il "job" viene avviato utilizzando l'API `StartTranscriptionJob`
-* Viene specificato come input un file .m4a nel bucket `ecoeye-input-bucket`.
-* Viene specificato il bucket di destinazione `eocene-output-bucket`
+Amazon Transcribe offre diversi modi per convertire file audio in testo.
+Il Transcription Job è una modalità in cui l'utente invia un file audio statico (tipicamente su un bucket S3) e avvia un "lavoro di trascrizione" che AWS processa asincronamente.
 
+* Configurazione e avvio:
+  * il "job" viene avviato utilizzando l'API `StartTranscriptionJob`
+  * Viene specificato come input un file .m4a nel bucket `ecoeye-input-bucket`.
+  * Viene specificato il bucket di destinazione `eocene-output-bucket`
+* Elaborazione: AWS mette prima in cosa e poi elabora il file
+* Output: alla fine del processo di trascrizione salva il file json nel bucket di output.
 
+Il file JSON contiene:
+1. La trascrizione del parlato
+2. Punteggi di confidenza sulla trascrizione delle parole
 
+Ci sono vantaggi nell'utilizzo di questa modalità di trascrizione:
+* semplicità
+* scalabilità
+* adatto per file audio che possono arrivare fino a qualche ora
+
+Ma anche dei svantaggi significativi:
+* latenza
+* limite nella ridotta dei file
+* File statici obbligatori
+* meno controllo su eventi intermedi
 
 
 
