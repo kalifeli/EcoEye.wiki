@@ -4,7 +4,7 @@ L'uso dei servizi AWS ha garantito affidabilità e semplicità nell'integrazione
 
 Durante lo sviluppo sono state acquisite competenze nella gestione di sistemi IoT, nella sicurezza delle comunicazioni e nell'uso di servizi cloud serverless.
 
-## Sviluppi futuri
+## 5.1 Sviluppi futuri
 
 Nei prossimi sviluppi si punta a realizzare un paio di occhiali intelligenti, rendendo il sistema:
 
