@@ -1,11 +1,11 @@
-# Introduzione
+# 1. Introduzione
 
-## Contesto e motivazione
+## 1.1 Contesto e motivazione
 Le migliori innovazioni nascono dal desiderio di abbattere barriere reali. Per me, questa barriera è stata la difficoltà di comunicazione con mio nonno, diventato completamente sordo a causa di una malattia rara e impossibilitato a recuperare l’udito con le tecnologie oggi disponibili.  
 
 EcoEye nasce proprio da questa esperienza personale: vogliamo mettere a disposizione delle persone non udenti uno strumento semplice e immediato, in grado di trasformare in tempo reale il parlato in testo, direttamente davanti ai loro occhi.  
 
-## Panoramica del progetto
+## 1.2 Panoramica del progetto
 EcoEye è un prototipo che combina mobile, IoT e Cloud:
 - **App Android**  
   - Sviluppata in Kotlin con Jetpack Compose  
