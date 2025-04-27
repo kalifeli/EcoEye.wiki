@@ -61,13 +61,13 @@ Questo documento elenca i requisiti funzionali e non funzionali necessari per il
 
 ## 2.4 Requisiti Software
 
-** 2.4.1 Android**:
+**2.4.1 Android**:
  - Linguaggio: Kotlin
  - UI: Jetpack Compose
  - SDK: Amplify Android, AWS IoT Android SDK
  - Plugin: Amplify CLI
 
-** 2.4.2 Cloud**:
+**2.4.2 Cloud**:
  - Amazon IoT Core
  - Amazon S3 Bucket
  - AWS Lambda
@@ -76,7 +76,7 @@ Questo documento elenca i requisiti funzionali e non funzionali necessari per il
  - Amazon Cognito
  - Amazon IAM
 
-** 2.4.3 ESP32**:
+**2.4.3 ESP32**:
  - Framework: Arduino IDE
  - Librerie:
    - `Wire.h`
