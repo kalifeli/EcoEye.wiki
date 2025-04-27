@@ -1,8 +1,8 @@
-# Testing e Debugging
+# 4. Testing e Debugging
 
 Durante lo sviluppo del progetto, sono state adottate diverse tecniche di testing e debugging per monitorare il corretto funzionamento delle componenti distribuite tra dispositivo mobile, microcontrollore ed ecosistema cloud AWS.
 
-## Lato Android (App mobile)
+## 4.1 Lato Android (App mobile)
 
 Per il debug dell'applicazione Android sviluppata in Kotlin, è stata utilizzata la libreria Log fornita dall'SDK Android.
 
@@ -13,7 +13,7 @@ I log sono stati visualizzati in Android Studio, nella finestra Logcat, per moni
 
 > **Nota**: La fase di testing è stata eseguita su un Google Pixel 8a, simulando l'interazione reale dell'utente.
 
-## Lato ESP32 (microcontrollore)
+## 4.2 Lato ESP32 (microcontrollore)
 
 Sul dispositivo ESP32, per il monitoraggio in tempo reale è stato utilizzato il Monitor Serial di Arduino IDE, sfruttando la libreria Serial.
 
@@ -31,7 +31,7 @@ Per il monitoraggio delle operazioni cloud sono stati utilizzati:
   * Il progresso e lo stato dei Transcription Job di Amazon Transcribe.
   * L’esecuzione dettagliata della funzione Lambda (eventuali errori, output dei log, stato dell'elaborazione).
 
-## Errori Comuni Riscontrati
+## 4.3 Errori Comuni Riscontrati
 
 | Errore | Contesto | Causa |
 |--------|----------|-------|
