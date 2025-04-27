@@ -1,5 +1,5 @@
 # 5. Conclusioni e Sviluppo Futuri
-Il progetto ha permesso di creare un sistema in grado di acquisire audio, inviarlo al cloud, trascriverlo tramite AWS Transcribe e restituire il testo in tempo reale.
+Il progetto ha permesso di creare un sistema in grado di acquisire audio, inviarlo al cloud, trascriverlo tramite AWS Transcribe e restituire il testo.
 L'uso dei servizi AWS ha garantito affidabilità e semplicità nell'integrazione tra dispositivo, app e cloud.
 
 Durante lo sviluppo sono state acquisite competenze nella gestione di sistemi IoT, nella sicurezza delle comunicazioni e nell'uso di servizi cloud serverless.
